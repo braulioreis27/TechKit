@@ -1,0 +1,13 @@
+id: downloads
+name: Ferramentas de Downloads
+items:
+- id: free-download-manager
+  name: Free Download Manager
+  homepage: https://www.freedownloadmanager.org/pt/
+  winget: SoftDeluxe.FreeDownloadManager
+  choco: freedownloadmanager
+- id: transmission
+  name: Transmission
+  homepage: https://transmissionbt.com/download
+  winget: Transmission.Transmission
+  choco: transmission

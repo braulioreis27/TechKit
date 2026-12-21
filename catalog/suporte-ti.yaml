@@ -1,0 +1,21 @@
+id: suporte-ti
+name: Ferramentas de Suporte TI
+items:
+- id: boot-repair-disk
+  name: Boot Repair Disk
+  homepage: https://sourceforge.net/p/boot-repair-cd/home/pt/
+- id: clonezilla
+  name: Clonezilla
+  homepage: https://clonezilla.org/downloads.php
+- id: hirens-bootcd
+  name: Hiren's BootCD PE
+  homepage: https://www.hirensbootcd.org/download/
+- id: rescuezilla
+  name: Rescuezilla
+  homepage: https://rescuezilla.com
+- id: system-rescue
+  name: System Rescue
+  homepage: https://www.system-rescue.org/Download/
+- id: winpe-sergei-strelec
+  name: WinPE Sergei Strelec
+  homepage: https://sergeistrelec.name/

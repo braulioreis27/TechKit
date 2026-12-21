@@ -1,0 +1,17 @@
+id: comunicacao
+name: Ferramentas de Comunicação
+items:
+- id: microsoft-teams
+  name: Microsoft Teams
+  homepage: https://www.microsoft.com/pt-br/microsoft-teams/free
+  winget: Microsoft.Teams
+  choco: microsoft-teams.install
+- id: telegram
+  name: Telegram
+  homepage: https://desktop.telegram.org/?setln=en
+  winget: Telegram.TelegramDesktop
+  choco: telegram
+- id: whatsapp
+  name: WhatsApp Desktop
+  homepage: https://www.whatsapp.com/download
+  notes: Sem pacote winget/choco confiável; o TechKit abre a página oficial de download.

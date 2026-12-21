@@ -1,0 +1,1053 @@
+{
+  "checked_at": "2026-12-21T13:45:03+00:00",
+  "summary": {
+    "ok": 137,
+    "manual": 11,
+    "redirect": 1
+  },
+  "links": {
+    "3dp-net": {
+      "url": "https://www.3dpchip.com/3dpchip/3dp/net_down_pt_br.php",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.3dpchip.com/3dpchip/3dp/net_down_pt_br.php",
+      "detail": ""
+    },
+    "7-zip": {
+      "url": "https://www.7-zip.org/download.html",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.7-zip.org/download.html",
+      "detail": ""
+    },
+    "adb-app-control": {
+      "url": "https://adbappcontrol.com/en/#download",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://adbappcontrol.com/en/#download",
+      "detail": ""
+    },
+    "adobe-acrobat-reader-dc": {
+      "url": "https://get.adobe.com/br/reader/otherversions",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://get.adobe.com/br/reader/otherversions",
+      "detail": ""
+    },
+    "advanced-ip-scanner": {
+      "url": "https://www.advanced-ip-scanner.com/br/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.advanced-ip-scanner.com/br/",
+      "detail": ""
+    },
+    "adwcleaner": {
+      "url": "https://www.malwarebytes.com/pt-br/adwcleaner",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.malwarebytes.com/pt-br/adwcleaner",
+      "detail": ""
+    },
+    "aida64-extreme": {
+      "url": "https://www.aida64.com/downloads/latesta64xe",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.aida64.com/downloads/latesta64xe",
+      "detail": ""
+    },
+    "aimp": {
+      "url": "https://aimp.ru/?do=download",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://aimp.ru/?do=download",
+      "detail": ""
+    },
+    "android-studio": {
+      "url": "https://developer.android.com/studio?hl=pt-br&auto_signin=false",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://developer.android.com/studio?hl=pt-br&auto_signin=false",
+      "detail": ""
+    },
+    "angry-ip-scanner": {
+      "url": "https://angryip.org/download/#windows",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://angryip.org/download/#windows",
+      "detail": ""
+    },
+    "anydesk": {
+      "url": "https://anydesk.com/pt/downloads/windows",
+      "status": "manual",
+      "http_code": 403,
+      "final_url": "https://anydesk.com/pt/downloads/windows",
+      "detail": "bloqueio anti-bot ou acesso manual necessário"
+    },
+    "askadmin": {
+      "url": "https://www.sordum.org/7941/askadmin-v2-1/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.sordum.org/7941/askadmin-v2-1/",
+      "detail": ""
+    },
+    "audacity": {
+      "url": "https://www.audacityteam.org/download/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.audacityteam.org/download/",
+      "detail": ""
+    },
+    "auslogics-disk-defrag": {
+      "url": "https://www.auslogics.com/en/software/disk-defrag/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.auslogics.com/en/software/disk-defrag/",
+      "detail": ""
+    },
+    "avast-free-antivirus": {
+      "url": "https://www.avast.com/pt-br/free-antivirus-download#pc",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.avast.com/pt-br/free-antivirus-download#pc",
+      "detail": ""
+    },
+    "avg-free-antivirus": {
+      "url": "https://www.avg.com/pt-br/free-antivirus-download#pc",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.avg.com/pt-br/free-antivirus-download#pc",
+      "detail": ""
+    },
+    "avira": {
+      "url": "https://www.avira.com/pt-br/downloads",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.avira.com/pt-br/downloads",
+      "detail": ""
+    },
+    "balena-etcher": {
+      "url": "https://etcher.io/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://etcher.io/",
+      "detail": ""
+    },
+    "big-linux": {
+      "url": "https://www.biglinux.com.br/pt-br/download/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.biglinux.com.br/pt-br/download/",
+      "detail": ""
+    },
+    "bitdefender-free-antivirus": {
+      "url": "https://www.bitdefender.com/pt-br/consumer/downloads",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.bitdefender.com/pt-br/consumer/downloads",
+      "detail": ""
+    },
+    "bitwarden-desktop": {
+      "url": "https://bitwarden.com/download/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://bitwarden.com/download/",
+      "detail": ""
+    },
+    "boot-repair-disk": {
+      "url": "https://sourceforge.net/p/boot-repair-cd/home/pt/",
+      "status": "manual",
+      "http_code": 403,
+      "final_url": "https://sourceforge.net/p/boot-repair-cd/home/pt/",
+      "detail": "bloqueio anti-bot ou acesso manual necessário"
+    },
+    "brave": {
+      "url": "https://brave.com/pt-br/download/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://brave.com/pt-br/download/",
+      "detail": ""
+    },
+    "ccleaner": {
+      "url": "https://www.ccleaner.com/pt-br/ccleaner/download",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.ccleaner.com/pt-br/ccleaner/download",
+      "detail": ""
+    },
+    "clean-mgr-plus": {
+      "url": "https://github.com/builtbybel/CleanmgrPlus",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://github.com/builtbybel/CleanmgrPlus",
+      "detail": ""
+    },
+    "clonezilla": {
+      "url": "https://clonezilla.org/downloads.php",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://clonezilla.org/downloads.php",
+      "detail": ""
+    },
+    "cpu-z": {
+      "url": "https://www.cpuid.com/softwares/cpu-z.htm",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.cpuid.com/softwares/cpu-z.htm",
+      "detail": ""
+    },
+    "crystaldiskinfo": {
+      "url": "https://crystalmark.info/en/download/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://crystalmark.info/en/download/",
+      "detail": ""
+    },
+    "crystaldiskmark": {
+      "url": "https://crystalmark.info/en/download/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://crystalmark.info/en/download/",
+      "detail": ""
+    },
+    "daemon-tools-lite": {
+      "url": "https://www.daemon-tools.cc/por/downloads",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.daemon-tools.cc/por/downloads",
+      "detail": ""
+    },
+    "debian": {
+      "url": "https://www.debian.org/download",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.debian.org/download",
+      "detail": ""
+    },
+    "defender-control": {
+      "url": "https://www.sordum.org/9480/defender-control-v2-1/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.sordum.org/9480/defender-control-v2-1/",
+      "detail": ""
+    },
+    "defender-remover": {
+      "url": "https://github.com/ionuttbara/windows-defender-remover",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://github.com/ionuttbara/windows-defender-remover",
+      "detail": ""
+    },
+    "dev-cpp": {
+      "url": "https://github.com/Embarcadero/Dev-Cpp",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://github.com/Embarcadero/Dev-Cpp",
+      "detail": ""
+    },
+    "disk-speedup": {
+      "url": "https://www.glarysoft.com/disk-speedup",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.glarysoft.com/disk-speedup",
+      "detail": ""
+    },
+    "dism-plus-plus": {
+      "url": "https://github.com/Chuyu-Team/Dism-Multi-language",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://github.com/Chuyu-Team/Dism-Multi-language",
+      "detail": ""
+    },
+    "display-driver-uninstaller": {
+      "url": "https://www.guru3d.com/story/download-display-driver-uninstaller-download-version-17-8-6/",
+      "status": "manual",
+      "http_code": 403,
+      "final_url": "https://www.guru3d.com/story/download-display-driver-uninstaller-download-version-17-8-6/",
+      "detail": "bloqueio anti-bot ou acesso manual necessário"
+    },
+    "dns-benchmark": {
+      "url": "https://www.grc.com/dns/benchmark.htm",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.grc.com/dns/benchmark.htm",
+      "detail": ""
+    },
+    "dns-jumper": {
+      "url": "https://www.sordum.org/7952/dns-jumper-v2-3/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.sordum.org/7952/dns-jumper-v2-3/",
+      "detail": ""
+    },
+    "dns-lock": {
+      "url": "https://www.sordum.org/9432/dns-lock-v1-5/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.sordum.org/9432/dns-lock-v1-5/",
+      "detail": ""
+    },
+    "dotnet-desktop-runtime": {
+      "url": "https://dotnet.microsoft.com/pt-br/download/dotnet/10.0",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://dotnet.microsoft.com/pt-br/download/dotnet/10.0",
+      "detail": ""
+    },
+    "driver-amd-ryzen-5-3500u": {
+      "url": "https://www.amd.com/pt/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-5-3500u.html",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.amd.com/pt/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-5-3500u.html",
+      "detail": ""
+    },
+    "driver-asus-m515d": {
+      "url": "https://www.asus.com/br/supportonly/m515da/helpdesk_download/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.asus.com/br/supportonly/m515da/helpdesk_download/",
+      "detail": ""
+    },
+    "driver-backup": {
+      "url": "https://sourceforge.net/projects/drvback",
+      "status": "manual",
+      "http_code": 403,
+      "final_url": "https://sourceforge.net/projects/drvback",
+      "detail": "bloqueio anti-bot ou acesso manual necessário"
+    },
+    "driver-cloud": {
+      "url": "https://www.driverscloud.com/pt/my-drivers",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.driverscloud.com/pt/my-drivers",
+      "detail": ""
+    },
+    "driver-sdi": {
+      "url": "https://sdi-tool.org/download",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://sdi-tool.org/download",
+      "detail": ""
+    },
+    "driver-store-explorer": {
+      "url": "https://github.com/lostindark/DriverStoreExplorer",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://github.com/lostindark/DriverStoreExplorer",
+      "detail": ""
+    },
+    "easy-context-menu": {
+      "url": "https://www.sordum.org/7615/easy-context-menu-v1-6/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.sordum.org/7615/easy-context-menu-v1-6/",
+      "detail": ""
+    },
+    "eclipse-temurin-jre": {
+      "url": "https://adoptium.net/pt-BR/temurin/releases?os=windows&arch=x64&package=jre",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://adoptium.net/pt-BR/temurin/releases?os=windows&arch=x64&package=jre",
+      "detail": ""
+    },
+    "fedora": {
+      "url": "https://fedoraproject.org/workstation/download/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://fedoraproject.org/workstation/download/",
+      "detail": ""
+    },
+    "filezilla": {
+      "url": "https://filezilla-project.org/",
+      "status": "manual",
+      "http_code": 403,
+      "final_url": "https://filezilla-project.org/",
+      "detail": "bloqueio anti-bot ou acesso manual necessário"
+    },
+    "firebird": {
+      "url": "https://firebirdsql.org/en/server-packages/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://firebirdsql.org/en/server-packages/",
+      "detail": ""
+    },
+    "firemin": {
+      "url": "https://rizonesoft.com/downloads/firemin/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://rizonesoft.com/downloads/firemin/",
+      "detail": ""
+    },
+    "fix-print-spooler": {
+      "url": "https://www.sordum.org/9199/fix-print-spooler-v1-3/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.sordum.org/9199/fix-print-spooler-v1-3/",
+      "detail": ""
+    },
+    "format-factory": {
+      "url": "https://www.pcfreetime.com/formatfactory/index.php?language=pt",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.pcfreetime.com/formatfactory/index.php?language=pt",
+      "detail": ""
+    },
+    "foxit-pdf-reader": {
+      "url": "https://www.foxit.com/pt/downloads/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.foxit.com/pt/downloads/",
+      "detail": ""
+    },
+    "free-download-manager": {
+      "url": "https://www.freedownloadmanager.org/pt/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.freedownloadmanager.org/pt/",
+      "detail": ""
+    },
+    "geek-uninstaller": {
+      "url": "https://geekuninstaller.com/download",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://geekuninstaller.com/download",
+      "detail": ""
+    },
+    "geekbench": {
+      "url": "https://www.geekbench.com/download",
+      "status": "manual",
+      "http_code": 403,
+      "final_url": "https://www.geekbench.com/download",
+      "detail": "bloqueio anti-bot ou acesso manual necessário"
+    },
+    "gimp": {
+      "url": "https://www.gimp.org/downloads/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.gimp.org/downloads/",
+      "detail": ""
+    },
+    "git": {
+      "url": "https://git-scm.com/downloads/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://git-scm.com/downloads/",
+      "detail": ""
+    },
+    "github-desktop": {
+      "url": "https://desktop.github.com/download/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://desktop.github.com/download/",
+      "detail": ""
+    },
+    "glary-utilities": {
+      "url": "https://www.glarysoft.com/glary-utilities/download",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.glarysoft.com/glary-utilities/download",
+      "detail": ""
+    },
+    "google-chrome": {
+      "url": "https://www.google.com/intl/pt-BR/chrome/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.google.com/intl/pt-BR/chrome/",
+      "detail": ""
+    },
+    "hibernate-enable-or-disable": {
+      "url": "https://www.sordum.org/9502/hibernate-enable-or-disable-v1-5/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.sordum.org/9502/hibernate-enable-or-disable-v1-5/",
+      "detail": ""
+    },
+    "hirens-bootcd": {
+      "url": "https://www.hirensbootcd.org/download/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.hirensbootcd.org/download/",
+      "detail": ""
+    },
+    "hwinfo": {
+      "url": "https://www.hwinfo.com/download/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.hwinfo.com/download/",
+      "detail": ""
+    },
+    "itunes": {
+      "url": "https://www.apple.com/br/itunes/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.apple.com/br/itunes/",
+      "detail": ""
+    },
+    "k-lite-codec-pack-full": {
+      "url": "https://codecguide.com/download_k-lite_codec_pack_full.htm",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://codecguide.com/download_k-lite_codec_pack_full.htm",
+      "detail": ""
+    },
+    "kali-linux": {
+      "url": "https://www.kali.org/get-kali/#kali-platforms",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.kali.org/get-kali/#kali-platforms",
+      "detail": ""
+    },
+    "kaspersky-virus-removal-tool": {
+      "url": "https://www.kaspersky.com.br/downloads/free-virus-removal-tool",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.kaspersky.com.br/downloads/free-virus-removal-tool",
+      "detail": ""
+    },
+    "lazarus": {
+      "url": "https://www.lazarus-ide.org/index.php?page=downloads",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.lazarus-ide.org/index.php?page=downloads",
+      "detail": ""
+    },
+    "libreoffice": {
+      "url": "https://www.libreoffice.org/download/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.libreoffice.org/download/",
+      "detail": ""
+    },
+    "linux-mint": {
+      "url": "https://www.linuxmint.com/download.php",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.linuxmint.com/download.php",
+      "detail": ""
+    },
+    "loaris-trojan-remover": {
+      "url": "https://loaris.app/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://loaris.app/",
+      "detail": ""
+    },
+    "logi-options-plus": {
+      "url": "https://www.logitech.com/pt-br/software/logi-options-plus",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.logitech.com/pt-br/software/logi-options-plus",
+      "detail": ""
+    },
+    "malwarebytes": {
+      "url": "https://www.malwarebytes.com/pt-br/mwb-download",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.malwarebytes.com/pt-br/mwb-download",
+      "detail": ""
+    },
+    "microsoft-edge": {
+      "url": "https://explore.microsoft.com/pt-br/edge/download?form=MA13FJ",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://explore.microsoft.com/pt-br/edge/download?form=MA13FJ",
+      "detail": ""
+    },
+    "microsoft-oficial": {
+      "url": "https://www.microsoft.com/pt-br/software-download",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.microsoft.com/pt-br/software-download",
+      "detail": ""
+    },
+    "microsoft-teams": {
+      "url": "https://www.microsoft.com/pt-br/microsoft-teams/free",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.microsoft.com/pt-br/microsoft-teams/free",
+      "detail": ""
+    },
+    "mozilla-firefox": {
+      "url": "https://www.mozilla.org/pt-BR/firefox/download/thanks/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.mozilla.org/pt-BR/firefox/download/thanks/",
+      "detail": ""
+    },
+    "mysql": {
+      "url": "https://www.mysql.com/downloads/",
+      "status": "manual",
+      "http_code": 403,
+      "final_url": "https://www.mysql.com/downloads/",
+      "detail": "bloqueio anti-bot ou acesso manual necessário"
+    },
+    "netbeans": {
+      "url": "https://netbeans.apache.org/front/main/download/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://netbeans.apache.org/front/main/download/",
+      "detail": ""
+    },
+    "notepad-plus-plus": {
+      "url": "https://notepad-plus-plus.org/downloads/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://notepad-plus-plus.org/downloads/",
+      "detail": ""
+    },
+    "ntfs-drive-protection": {
+      "url": "https://www.sordum.org/8117/ntfs-drive-protection-v1-5/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.sordum.org/8117/ntfs-drive-protection-v1-5/",
+      "detail": ""
+    },
+    "occt": {
+      "url": "https://www.ocbase.com/download-personal",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.ocbase.com/download-personal",
+      "detail": ""
+    },
+    "onlyoffice-desktop": {
+      "url": "https://www.onlyoffice.com/pt/download-desktop",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.onlyoffice.com/pt/download-desktop",
+      "detail": ""
+    },
+    "open-media-vault": {
+      "url": "https://www.openmediavault.org/?page_id=77",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.openmediavault.org/?page_id=77",
+      "detail": ""
+    },
+    "opera": {
+      "url": "https://www.opera.com/pt-br",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.opera.com/pt-br",
+      "detail": ""
+    },
+    "optimizer": {
+      "url": "https://github.com/hellzerg/optimizer/releases",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://github.com/hellzerg/optimizer/releases",
+      "detail": ""
+    },
+    "oracle-virtualbox": {
+      "url": "https://www.virtualbox.org/wiki/Downloads",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.virtualbox.org/wiki/Downloads",
+      "detail": ""
+    },
+    "paint-net": {
+      "url": "https://paint.net/download.html",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://paint.net/download.html",
+      "detail": ""
+    },
+    "panda-free-antivirus": {
+      "url": "https://www.pandasecurity.com/pt/homeusers/free-antivirus/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.pandasecurity.com/pt/homeusers/free-antivirus/",
+      "detail": ""
+    },
+    "peazip": {
+      "url": "https://peazip.github.io",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://peazip.github.io",
+      "detail": ""
+    },
+    "platform-tools": {
+      "url": "https://developer.android.com/tools/releases/platform-tools?hl=pt-br&auto_signin=false",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://developer.android.com/tools/releases/platform-tools?hl=pt-br&auto_signin=false",
+      "detail": ""
+    },
+    "pop-os": {
+      "url": "https://system76.com/pop",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://system76.com/pop",
+      "detail": ""
+    },
+    "postgresql": {
+      "url": "https://www.postgresql.org/download/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.postgresql.org/download/",
+      "detail": ""
+    },
+    "power-toys": {
+      "url": "https://learn.microsoft.com/pt-br/windows/powertoys/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://learn.microsoft.com/pt-br/windows/powertoys/",
+      "detail": ""
+    },
+    "putty": {
+      "url": "https://www.putty.org/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.putty.org/",
+      "detail": ""
+    },
+    "pydebloatx": {
+      "url": "https://github.com/Teraskull/PyDebloatX",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://github.com/Teraskull/PyDebloatX",
+      "detail": ""
+    },
+    "rectify11": {
+      "url": "https://github.com/Rectify11/Installer",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://github.com/Rectify11/Installer",
+      "detail": ""
+    },
+    "reduce-memory": {
+      "url": "https://www.sordum.org/9197/reduce-memory-v1-8/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.sordum.org/9197/reduce-memory-v1-8/",
+      "detail": ""
+    },
+    "rescuezilla": {
+      "url": "https://rescuezilla.com",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://rescuezilla.com",
+      "detail": ""
+    },
+    "revo-uninstaller": {
+      "url": "https://www.revouninstaller.com/br/revo-uninstaller-free-download/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.revouninstaller.com/br/revo-uninstaller-free-download/",
+      "detail": ""
+    },
+    "rufus": {
+      "url": "https://rufus.ie/pt_BR/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://rufus.ie/pt_BR/",
+      "detail": ""
+    },
+    "run-as-tools": {
+      "url": "https://www.sordum.org/8727/runastool-v1-7/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.sordum.org/8727/runastool-v1-7/",
+      "detail": ""
+    },
+    "rustdesk": {
+      "url": "https://github.com/rustdesk/rustdesk/releases/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://github.com/rustdesk/rustdesk/releases/",
+      "detail": ""
+    },
+    "safe-mode-launcher": {
+      "url": "https://www.sordum.org/12964/safe-mode-launcher-v1-1/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.sordum.org/12964/safe-mode-launcher-v1-1/",
+      "detail": ""
+    },
+    "scrcpy": {
+      "url": "https://github.com/Genymobile/scrcpy",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://github.com/Genymobile/scrcpy",
+      "detail": ""
+    },
+    "scripts-cleaner-baboo": {
+      "url": "https://www.baboo.com.br/tutorial-windows/script-do-baboo-para-apagar-arquivos-temporarios/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.baboo.com.br/tutorial-windows/script-do-baboo-para-apagar-arquivos-temporarios/",
+      "detail": ""
+    },
+    "speccy": {
+      "url": "https://www.ccleaner.com/pt-br/speccy/download",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.ccleaner.com/pt-br/speccy/download",
+      "detail": ""
+    },
+    "spotify": {
+      "url": "https://www.spotify.com/br-pt/download/windows/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.spotify.com/br-pt/download/windows/",
+      "detail": ""
+    },
+    "spybot-search-e-destroy": {
+      "url": "https://www.safer-networking.org/products/spybot-free-edition/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.safer-networking.org/products/spybot-free-edition/",
+      "detail": ""
+    },
+    "sublime-text": {
+      "url": "https://www.sublimetext.com/download",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.sublimetext.com/download",
+      "detail": ""
+    },
+    "super-anti-spyware": {
+      "url": "https://www.superantispyware.com/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.superantispyware.com/",
+      "detail": ""
+    },
+    "switch-power-scheme": {
+      "url": "https://www.sordum.org/12818/switch-power-scheme-v1-3/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.sordum.org/12818/switch-power-scheme-v1-3/",
+      "detail": ""
+    },
+    "system-rescue": {
+      "url": "https://www.system-rescue.org/Download/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.system-rescue.org/Download/",
+      "detail": ""
+    },
+    "teamviewer": {
+      "url": "https://www.teamviewer.com/pt-br/download/windows/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.teamviewer.com/pt-br/download/windows/",
+      "detail": ""
+    },
+    "telegram": {
+      "url": "https://desktop.telegram.org/?setln=en",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://desktop.telegram.org/?setln=en",
+      "detail": ""
+    },
+    "temp-cleaner": {
+      "url": "https://www.sordum.org/9190/temp-cleaner-v1-3/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.sordum.org/9190/temp-cleaner-v1-3/",
+      "detail": ""
+    },
+    "throttlestop": {
+      "url": "https://www.techpowerup.com/download/techpowerup-throttlestop/",
+      "status": "manual",
+      "http_code": 403,
+      "final_url": "https://www.techpowerup.com/download/techpowerup-throttlestop/",
+      "detail": "bloqueio anti-bot ou acesso manual necessário"
+    },
+    "tor-browser": {
+      "url": "https://www.torproject.org/download/",
+      "status": "redirect",
+      "http_code": 200,
+      "final_url": "https://download.torproject.org/",
+      "detail": "redirecionado; atualizar URL do catálogo"
+    },
+    "transmission": {
+      "url": "https://transmissionbt.com/download",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://transmissionbt.com/download",
+      "detail": ""
+    },
+    "trellix-stinger": {
+      "url": "https://www.trellix.com/downloads/free-tools/stinger",
+      "status": "manual",
+      "http_code": null,
+      "final_url": null,
+      "detail": "timeout"
+    },
+    "truenas": {
+      "url": "https://www.truenas.com/download/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.truenas.com/download/",
+      "detail": ""
+    },
+    "ubuntu": {
+      "url": "https://ubuntu.com/download",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://ubuntu.com/download",
+      "detail": ""
+    },
+    "unigetui": {
+      "url": "https://github.com/Devolutions/UniGetUI",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://github.com/Devolutions/UniGetUI",
+      "detail": ""
+    },
+    "uup-dump": {
+      "url": "https://uupdump.net",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://uupdump.net",
+      "detail": ""
+    },
+    "ventoy": {
+      "url": "https://www.ventoy.net/en/download.html",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.ventoy.net/en/download.html",
+      "detail": ""
+    },
+    "visual-cpp-redistributable": {
+      "url": "https://learn.microsoft.com/pt-br/cpp/windows/latest-supported-vc-redist?view=msvc-170",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://learn.microsoft.com/pt-br/cpp/windows/latest-supported-vc-redist?view=msvc-170",
+      "detail": ""
+    },
+    "visual-cpp-redistributable-all-in-one": {
+      "url": "https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/",
+      "status": "manual",
+      "http_code": 403,
+      "final_url": "https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/",
+      "detail": "bloqueio anti-bot ou acesso manual necessário"
+    },
+    "visual-studio-code": {
+      "url": "https://code.visualstudio.com/download",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://code.visualstudio.com/download",
+      "detail": ""
+    },
+    "vivaldi": {
+      "url": "https://vivaldi.com/pt-br/download/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://vivaldi.com/pt-br/download/",
+      "detail": ""
+    },
+    "vlc-media-player": {
+      "url": "https://www.videolan.org/vlc/index.pt_BR.html",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.videolan.org/vlc/index.pt_BR.html",
+      "detail": ""
+    },
+    "vmware-workstation-pro": {
+      "url": "https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion",
+      "detail": ""
+    },
+    "wamp-server": {
+      "url": "https://wampserver.aviatechno.net",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://wampserver.aviatechno.net",
+      "detail": ""
+    },
+    "whatsapp": {
+      "url": "https://www.whatsapp.com/download",
+      "status": "manual",
+      "http_code": 400,
+      "final_url": "https://www.whatsapp.com/download",
+      "detail": "HTTP 400"
+    },
+    "win-memory-cleaner": {
+      "url": "https://github.com/IgorMundstein/WinMemoryCleaner",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://github.com/IgorMundstein/WinMemoryCleaner",
+      "detail": ""
+    },
+    "win11debloat": {
+      "url": "https://github.com/Raphire/Win11Debloat?tab=readme-ov-file#apps-that-are-removed",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://github.com/Raphire/Win11Debloat?tab=readme-ov-file#apps-that-are-removed",
+      "detail": ""
+    },
+    "windows-sysinternals": {
+      "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite",
+      "detail": ""
+    },
+    "windows-update-blocker": {
+      "url": "https://www.sordum.org/9470/windows-update-blocker-v1-8/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.sordum.org/9470/windows-update-blocker-v1-8/",
+      "detail": ""
+    },
+    "winpe-sergei-strelec": {
+      "url": "https://sergeistrelec.name/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://sergeistrelec.name/",
+      "detail": ""
+    },
+    "winrar": {
+      "url": "https://www.win-rar.com/download.html?&L=9",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.win-rar.com/download.html?&L=9",
+      "detail": ""
+    },
+    "wintousb": {
+      "url": "https://www.easyuefi.com/wintousb/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.easyuefi.com/wintousb/",
+      "detail": ""
+    },
+    "winutil": {
+      "url": "https://github.com/ChrisTitusTech/winutil",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://github.com/ChrisTitusTech/winutil",
+      "detail": ""
+    },
+    "wireshark": {
+      "url": "https://www.wireshark.org/download.html",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.wireshark.org/download.html",
+      "detail": ""
+    },
+    "xampp": {
+      "url": "https://www.apachefriends.org/pt_br/download.html",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.apachefriends.org/pt_br/download.html",
+      "detail": ""
+    },
+    "yumi": {
+      "url": "https://pendrivelinux.com/yumi-multiboot-usb-creator/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://pendrivelinux.com/yumi-multiboot-usb-creator/",
+      "detail": ""
+    },
+    "zorin-os": {
+      "url": "https://zorin.com/os/download/",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://zorin.com/os/download/",
+      "detail": ""
+    }
+  }
+}

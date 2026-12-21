@@ -1,0 +1,126 @@
+id: otimizacao-windows
+name: Otimizações do Windows
+items:
+- id: askadmin
+  name: AskAdmin
+  homepage: https://www.sordum.org/7941/askadmin-v2-1/
+  subcategory: Melhorias & Desempenho
+- id: defender-control
+  name: Defender Control
+  homepage: https://www.sordum.org/9480/defender-control-v2-1/
+  subcategory: Melhorias & Desempenho
+- id: easy-context-menu
+  name: Easy Context Menu
+  homepage: https://www.sordum.org/7615/easy-context-menu-v1-6/
+  subcategory: Melhorias & Desempenho
+- id: fix-print-spooler
+  name: Fix Print Spooler
+  homepage: https://www.sordum.org/9199/fix-print-spooler-v1-3/
+  subcategory: Melhorias & Desempenho
+- id: hibernate-enable-or-disable
+  name: Hibernate Enable or Disable
+  homepage: https://www.sordum.org/9502/hibernate-enable-or-disable-v1-5/
+  subcategory: Melhorias & Desempenho
+- id: ntfs-drive-protection
+  name: NTFS Drive Protection
+  homepage: https://www.sordum.org/8117/ntfs-drive-protection-v1-5/
+  subcategory: Melhorias & Desempenho
+- id: power-toys
+  name: Microsoft PowerToys
+  homepage: https://learn.microsoft.com/pt-br/windows/powertoys/
+  winget: Microsoft.PowerToys
+  choco: powertoys
+  subcategory: Melhorias & Desempenho
+- id: pydebloatx
+  name: PyDebloatX
+  homepage: https://github.com/Teraskull/PyDebloatX
+  subcategory: Melhorias & Desempenho
+- id: rectify11
+  name: Rectify
+  homepage: https://github.com/Rectify11/Installer
+  subcategory: Melhorias & Desempenho
+- id: run-as-tools
+  name: Run As Tools
+  homepage: https://www.sordum.org/8727/runastool-v1-7/
+  subcategory: Melhorias & Desempenho
+- id: safe-mode-launcher
+  name: Safe Mode Launcher
+  homepage: https://www.sordum.org/12964/safe-mode-launcher-v1-1/
+  subcategory: Melhorias & Desempenho
+- id: switch-power-scheme
+  name: Switch Power Scheme
+  homepage: https://www.sordum.org/12818/switch-power-scheme-v1-3/
+  subcategory: Melhorias & Desempenho
+- id: temp-cleaner
+  name: Temp Cleaner
+  homepage: https://www.sordum.org/9190/temp-cleaner-v1-3/
+  subcategory: Melhorias & Desempenho
+- id: windows-update-blocker
+  name: Windows Update Blocker
+  homepage: https://www.sordum.org/9470/windows-update-blocker-v1-8/
+  subcategory: Melhorias & Desempenho
+- id: reduce-memory
+  name: Reduce Memory
+  homepage: https://www.sordum.org/9197/reduce-memory-v1-8/
+  subcategory: Melhorias & Desempenho
+- id: firemin
+  name: Firemin
+  homepage: https://rizonesoft.com/downloads/firemin/
+  subcategory: Melhorias & Desempenho
+- id: win-memory-cleaner
+  name: Win Memory Cleaner
+  homepage: https://github.com/IgorMundstein/WinMemoryCleaner
+  subcategory: Melhorias & Desempenho
+- id: defender-remover
+  name: Defender Remover
+  homepage: https://github.com/ionuttbara/windows-defender-remover
+  subcategory: Melhorias & Desempenho
+- id: win11debloat
+  name: Win11Debloat
+  homepage: https://github.com/Raphire/Win11Debloat?tab=readme-ov-file#apps-that-are-removed
+  subcategory: Melhorias & Desempenho
+- id: winutil
+  name: WinUtil
+  homepage: https://github.com/ChrisTitusTech/winutil
+  subcategory: Melhorias & Desempenho
+- id: clean-mgr-plus
+  name: Clean Mgr Plus
+  homepage: https://github.com/builtbybel/CleanmgrPlus
+  subcategory: Melhorias & Desempenho
+- id: ccleaner
+  name: CCleaner
+  homepage: https://www.ccleaner.com/pt-br/ccleaner/download
+  winget: Piriform.CCleaner
+  choco: ccleaner
+  subcategory: Limpadores & Otimizadores
+- id: optimizer
+  name: Optimizer
+  homepage: https://github.com/hellzerg/optimizer/releases
+  subcategory: Limpadores & Otimizadores
+- id: dism-plus-plus
+  name: Dism++
+  homepage: https://github.com/Chuyu-Team/Dism-Multi-language
+  subcategory: Limpadores & Otimizadores
+- id: glary-utilities
+  name: Glary Utilities
+  homepage: https://www.glarysoft.com/glary-utilities/download
+  winget: Glarysoft.GlaryUtilities
+  choco: glaryutilities-free
+  subcategory: Limpadores & Otimizadores
+- id: windows-sysinternals
+  name: Windows Sysinternals
+  homepage: https://learn.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite
+  winget: Microsoft.Sysinternals
+  choco: sysinternals
+  subcategory: Limpadores & Otimizadores
+- id: scripts-cleaner-baboo
+  name: Scripts Cleaner Baboo
+  homepage: https://www.baboo.com.br/tutorial-windows/script-do-baboo-para-apagar-arquivos-temporarios/
+  subcategory: Limpadores & Otimizadores
+- id: unigetui
+  name: UniGetUI
+  homepage: https://github.com/Devolutions/UniGetUI
+  winget: Devolutions.UniGetUI
+  choco: unigetui
+  subcategory: Ferramentas Microsoft
+  notes: Antigo WingetUI; gerenciador gráfico para winget, choco, pip e outros.

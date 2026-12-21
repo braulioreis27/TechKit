@@ -1,0 +1,11 @@
+id: desfragmentadores
+name: Desfragmentadores de Discos
+items:
+- id: auslogics-disk-defrag
+  name: Auslogics Disk Defrag
+  homepage: https://www.auslogics.com/en/software/disk-defrag/
+  winget: Auslogics.DiskDefrag
+  choco: diskdefragtouch
+- id: disk-speedup
+  name: Disk SpeedUp
+  homepage: https://www.glarysoft.com/disk-speedup

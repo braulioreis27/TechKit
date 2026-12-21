@@ -1,0 +1,15 @@
+id: essenciais-clientes
+name: Essenciais - Clientes
+description: 'Pacote básico para estações de trabalho: navegador, acesso remoto, multimídia e documentos.'
+items:
+- spotify
+- google-chrome
+- anydesk
+- teamviewer
+- vlc-media-player
+- winrar
+- foxit-pdf-reader
+- gimp
+- eclipse-temurin-jre
+- 7-zip
+- k-lite-codec-pack-full

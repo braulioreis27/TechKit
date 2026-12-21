@@ -1,0 +1,18 @@
+id: bancos-de-dados
+name: Ferramentas de Bancos de Dados
+items:
+- id: firebird
+  name: Firebird
+  homepage: https://firebirdsql.org/en/server-packages/
+  winget: FirebirdProject.Firebird
+  choco: firebird
+- id: mysql
+  name: MySQL
+  homepage: https://www.mysql.com/downloads/
+  winget: Oracle.MySQL
+  choco: mysql
+- id: postgresql
+  name: PostgreSQL
+  homepage: https://www.postgresql.org/download/
+  winget: PostgreSQL.PostgreSQL
+  choco: postgresql

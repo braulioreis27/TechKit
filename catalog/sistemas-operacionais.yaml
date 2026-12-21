@@ -1,0 +1,51 @@
+id: sistemas-operacionais
+name: Sistemas Operacionais
+items:
+- id: microsoft-oficial
+  name: Microsoft Oficial
+  homepage: https://www.microsoft.com/pt-br/software-download
+  subcategory: Windows
+- id: uup-dump
+  name: UUP Dump
+  homepage: https://uupdump.net
+  subcategory: Windows
+- id: big-linux
+  name: Big Linux
+  homepage: https://www.biglinux.com.br/pt-br/download/
+  subcategory: Distribuições Linux
+- id: linux-mint
+  name: Linux Mint
+  homepage: https://www.linuxmint.com/download.php
+  subcategory: Distribuições Linux
+- id: pop-os
+  name: Pop OS
+  homepage: https://system76.com/pop
+  subcategory: Distribuições Linux
+- id: ubuntu
+  name: Ubuntu
+  homepage: https://ubuntu.com/download
+  subcategory: Distribuições Linux
+- id: zorin-os
+  name: Zorin OS
+  homepage: https://zorin.com/os/download/
+  subcategory: Distribuições Linux
+- id: debian
+  name: Debian
+  homepage: https://www.debian.org/download
+  subcategory: Distribuições Linux
+- id: kali-linux
+  name: Kali Linux
+  homepage: https://www.kali.org/get-kali/#kali-platforms
+  subcategory: Distribuições Linux
+- id: fedora
+  name: Fedora
+  homepage: https://fedoraproject.org/workstation/download/
+  subcategory: Distribuições Linux
+- id: open-media-vault
+  name: Open Media Vault
+  homepage: https://www.openmediavault.org/?page_id=77
+  subcategory: Distribuições Linux
+- id: truenas
+  name: TrueNAS
+  homepage: https://www.truenas.com/download/
+  subcategory: Distribuições Linux

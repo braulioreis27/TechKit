@@ -1,0 +1,13 @@
+id: editores-graficos
+name: Editores Gráficos
+items:
+- id: gimp
+  name: GIMP
+  homepage: https://www.gimp.org/downloads/
+  winget: GIMP.GIMP
+  choco: gimp
+- id: paint-net
+  name: Paint.NET
+  homepage: https://paint.net/download.html
+  winget: dotPDN.PaintDotNet
+  choco: paint.net

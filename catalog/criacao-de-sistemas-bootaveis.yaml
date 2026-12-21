@@ -1,0 +1,23 @@
+id: criacao-de-sistemas-bootaveis
+name: Criação de Sistemas Bootáveis
+items:
+- id: balena-etcher
+  name: Balena Etcher
+  homepage: https://etcher.io/
+  choco: etcher
+- id: rufus
+  name: Rufus
+  homepage: https://rufus.ie/pt_BR/
+  winget: Rufus.Rufus
+  choco: rufus
+- id: ventoy
+  name: Ventoy
+  homepage: https://www.ventoy.net/en/download.html
+  winget: Ventoy.Ventoy
+  choco: ventoy
+- id: wintousb
+  name: WinToUSB
+  homepage: https://www.easyuefi.com/wintousb/
+- id: yumi
+  name: YUMI
+  homepage: https://pendrivelinux.com/yumi-multiboot-usb-creator/

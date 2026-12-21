@@ -1,0 +1,12 @@
+id: ftp
+name: Ferramentas de FTP
+items:
+- id: filezilla
+  name: FileZilla
+  homepage: https://filezilla-project.org/
+  choco: filezilla
+- id: putty
+  name: PuTTY
+  homepage: https://www.putty.org/
+  winget: PuTTY.PuTTY
+  choco: putty

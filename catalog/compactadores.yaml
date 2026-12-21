@@ -1,0 +1,18 @@
+id: compactadores
+name: Compactadores
+items:
+- id: winrar
+  name: WinRAR
+  homepage: https://www.win-rar.com/download.html?&L=9
+  winget: RARLab.WinRAR
+  choco: winrar
+- id: 7-zip
+  name: 7-Zip
+  homepage: https://www.7-zip.org/download.html
+  winget: 7zip.7zip
+  choco: 7zip
+- id: peazip
+  name: PeaZip
+  homepage: https://peazip.github.io
+  winget: Giorgiotani.Peazip
+  choco: peazip

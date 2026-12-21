@@ -1,0 +1,46 @@
+id: diagnostico-hardware
+name: Diagnóstico de Hardware e CPU
+items:
+- id: aida64-extreme
+  name: AIDA64 Extreme
+  homepage: https://www.aida64.com/downloads/latesta64xe
+  winget: FinalWire.AIDA64.Extreme
+  choco: aida64-extreme
+- id: cpu-z
+  name: CPU-Z
+  homepage: https://www.cpuid.com/softwares/cpu-z.htm
+  winget: CPUID.CPU-Z
+  choco: cpu-z
+- id: crystaldiskinfo
+  name: CrystalDiskInfo
+  homepage: https://crystalmark.info/en/download/
+  winget: CrystalDewWorld.CrystalDiskInfo
+  choco: crystaldiskinfo
+- id: crystaldiskmark
+  name: CrystalDiskMark
+  homepage: https://crystalmark.info/en/download/
+  winget: CrystalDewWorld.CrystalDiskMark
+  choco: crystaldiskmark
+- id: geekbench
+  name: Geekbench
+  homepage: https://www.geekbench.com/download
+  winget: PrimateLabs.Geekbench.6
+  choco: geekbench
+- id: hwinfo
+  name: HWiNFO
+  homepage: https://www.hwinfo.com/download/
+  winget: REALiX.HWiNFO
+  choco: hwinfo
+- id: speccy
+  name: Speccy
+  homepage: https://www.ccleaner.com/pt-br/speccy/download
+  winget: Piriform.Speccy
+  choco: speccy
+- id: throttlestop
+  name: ThrottleStop
+  homepage: https://www.techpowerup.com/download/techpowerup-throttlestop/
+  winget: TechPowerUp.ThrottleStop
+- id: occt
+  name: OCCT
+  homepage: https://www.ocbase.com/download-personal
+  choco: occt

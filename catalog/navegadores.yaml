@@ -1,0 +1,37 @@
+id: navegadores
+name: Navegadores
+items:
+- id: brave
+  name: Brave
+  homepage: https://brave.com/pt-br/download/
+  winget: Brave.Brave
+  choco: brave
+- id: google-chrome
+  name: Google Chrome
+  homepage: https://www.google.com/intl/pt-BR/chrome/
+  winget: Google.Chrome
+  choco: googlechrome
+- id: opera
+  name: Opera
+  homepage: https://www.opera.com/pt-br
+  winget: Opera.Opera
+- id: tor-browser
+  name: Tor Browser
+  homepage: https://www.torproject.org/download/
+  winget: TorProject.TorBrowser
+  choco: tor-browser
+- id: vivaldi
+  name: Vivaldi
+  homepage: https://vivaldi.com/pt-br/download/
+  winget: Vivaldi.Vivaldi
+  choco: vivaldi
+- id: microsoft-edge
+  name: Microsoft Edge
+  homepage: https://explore.microsoft.com/pt-br/edge/download?form=MA13FJ
+  winget: Microsoft.Edge
+  choco: microsoft-edge
+- id: mozilla-firefox
+  name: Mozilla Firefox
+  homepage: https://www.mozilla.org/pt-BR/firefox/download/thanks/
+  winget: Mozilla.Firefox
+  choco: firefox

@@ -1,0 +1,23 @@
+id: players
+name: Players
+items:
+- id: aimp
+  name: AIMP
+  homepage: https://aimp.ru/?do=download
+  winget: AIMP.AIMP
+  choco: aimp
+- id: audacity
+  name: Audacity
+  homepage: https://www.audacityteam.org/download/
+  winget: Audacity.Audacity
+  choco: audacity
+- id: spotify
+  name: Spotify
+  homepage: https://www.spotify.com/br-pt/download/windows/
+  winget: Spotify.Spotify
+  choco: spotify
+- id: vlc-media-player
+  name: VLC Media Player
+  homepage: https://www.videolan.org/vlc/index.pt_BR.html
+  winget: VideoLAN.VLC
+  choco: vlc

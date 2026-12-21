@@ -1,0 +1,70 @@
+removed:
+- name: Ativadores Windows e Offices
+  reason: 'Seção removida por política: Ativadores Windows e Offices'
+  source: Menu_Principal.md
+- name: Projeto Ativador - Microsoft Activation Scripts
+  reason: 'Seção removida por política: Ativadores Windows e Offices'
+  source: Menu_Principal.md
+- name: Projeto Ativador Mas Grave
+  reason: 'Seção removida por política: Ativadores Windows e Offices'
+  source: Menu_Principal.md
+- name: Álcool 120%
+  reason: Link em host removido por política (TeraBox/ativador/bios-pw)
+  source: Menu_Principal.md
+- name: Hard Disk Sentinel
+  reason: Link em host removido por política (TeraBox/ativador/bios-pw)
+  source: Menu_Principal.md
+- name: SSD Fresh Plus 2023
+  reason: Link em host removido por política (TeraBox/ativador/bios-pw)
+  source: Menu_Principal.md
+- name: Raxco Perfect Disk Professional Business
+  reason: Link em host removido por política (TeraBox/ativador/bios-pw)
+  source: Menu_Principal.md
+- name: SSD Booster .NET
+  reason: Link em host removido por política (TeraBox/ativador/bios-pw)
+  source: Menu_Principal.md
+- name: Bootstrap Studio
+  reason: Link em host removido por política (TeraBox/ativador/bios-pw)
+  source: Menu_Principal.md
+- name: Suporte de BIOS
+  reason: Link em host removido por política (TeraBox/ativador/bios-pw)
+  source: Menu_Principal.md
+- name: Outros Drivers (TeraBox)
+  reason: Link em host removido por política (TeraBox/ativador/bios-pw)
+  source: Menu_Principal.md
+- name: Ferramentas Adobe
+  reason: Link em host removido por política (TeraBox/ativador/bios-pw)
+  source: Menu_Principal.md
+- name: CorelCAD & CorelDRAW
+  reason: Link em host removido por política (TeraBox/ativador/bios-pw)
+  source: Menu_Principal.md
+- name: Google SketchUp
+  reason: Link em host removido por política (TeraBox/ativador/bios-pw)
+  source: Menu_Principal.md
+- name: Nero Burning ROM & Nero Platinum
+  reason: Link em host removido por política (TeraBox/ativador/bios-pw)
+  source: Menu_Principal.md
+- name: Ferramentas de Particionamento de HDs
+  reason: Link em host removido por política (TeraBox/ativador/bios-pw)
+  source: Menu_Principal.md
+- name: Ferramentas de Recuperação de Arquivos
+  reason: Link em host removido por política (TeraBox/ativador/bios-pw)
+  source: Menu_Principal.md
+- name: Ferramentas de Resetar Senhas do Windows
+  reason: Link em host removido por política (TeraBox/ativador/bios-pw)
+  source: Menu_Principal.md
+- name: Ferramentas de Clonagem & Backup de HDs & SSDs
+  reason: Link em host removido por política (TeraBox/ativador/bios-pw)
+  source: Menu_Principal.md
+- name: Ativador do GPEdit
+  reason: Link em host removido por política (TeraBox/ativador/bios-pw)
+  source: Menu_Principal.md
+- name: Outros Otimizadores
+  reason: Link em host removido por política (TeraBox/ativador/bios-pw)
+  source: Menu_Principal.md
+- name: Microsoft Office
+  reason: 'Seção removida por política: Microsoft Office 207-2024'
+  source: Menu_Principal.md
+- name: TeraBox
+  reason: Link em host removido por política (TeraBox/ativador/bios-pw)
+  source: Menu_Principal.md

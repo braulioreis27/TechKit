@@ -1,0 +1,18 @@
+id: acesso-remoto
+name: Acesso Remoto
+items:
+- id: anydesk
+  name: AnyDesk
+  homepage: https://anydesk.com/pt/downloads/windows
+  winget: AnyDeskSoftwareGmbH.AnyDesk
+  choco: anydesk
+- id: teamviewer
+  name: TeamViewer
+  homepage: https://www.teamviewer.com/pt-br/download/windows/
+  winget: TeamViewer.TeamViewer
+  choco: teamviewer
+- id: rustdesk
+  name: RustDesk
+  homepage: https://github.com/rustdesk/rustdesk/releases/
+  winget: RustDesk.RustDesk
+  choco: rustdesk

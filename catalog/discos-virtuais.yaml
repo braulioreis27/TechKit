@@ -1,0 +1,6 @@
+id: discos-virtuais
+name: Criação de Discos Virtuais
+items:
+- id: daemon-tools-lite
+  name: Daemon Tools Lite
+  homepage: https://www.daemon-tools.cc/por/downloads

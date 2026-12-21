@@ -1,0 +1,16 @@
+id: perfil-servidor
+name: Perfil Servidor
+description: 'Ferramentas enxutas para servidores Windows: utilitários, acesso remoto e runtime.'
+items:
+- 7-zip
+- winrar
+- notepad-plus-plus
+- visual-studio-code
+- anydesk
+- teamviewer
+- putty
+- google-chrome
+- vlc-media-player
+- eclipse-temurin-jre
+- dotnet-desktop-runtime
+- windows-sysinternals

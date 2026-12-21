@@ -1,0 +1,13 @@
+id: virtualizacao
+name: Virtualização de Sistemas Operacionais
+items:
+- id: oracle-virtualbox
+  name: Oracle VirtualBox
+  homepage: https://www.virtualbox.org/wiki/Downloads
+  winget: Oracle.VirtualBox
+  choco: virtualbox
+- id: vmware-workstation-pro
+  name: VMware Workstation Pro
+  homepage: https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion
+  choco: vmwareworkstation
+  notes: Gratuito para uso pessoal e comercial desde 2024/2025 (substitui o VMware Player).

@@ -1,0 +1,60 @@
+retired:
+- id: argo-uml
+  name: ArgoUML
+  since: '2011-12-09'
+  reason: Sem releases desde 2011; projeto praticamente abandonado.
+  replaced_by: []
+- id: twilio-authy
+  name: Authy Desktop
+  since: '2024-08-19'
+  reason: Apps desktop do Authy descontinuados pela Twilio.
+  replaced_by:
+  - bitwarden-desktop
+- id: classic-win7-apps
+  name: Classic Paint, Sticky Notes e Calculadora (win7games)
+  since: '2026-12-21'
+  reason: Portes não oficiais de aplicativos do Windows 7; risco de segurança e falta de atualizações.
+  replaced_by: []
+- id: defraggler
+  name: Defraggler
+  since: '2026-09-11'
+  reason: End of life (Piriform/Gen Digital); download e suporte removidos.
+  replaced_by:
+  - auslogics-disk-defrag
+- id: driverpack
+  name: DriverPack Solution
+  since: '2021-01-01'
+  reason: Distribuição polêmica com instaladores de terceiros/riskware; preferir Snappy Driver Installer Origin.
+  replaced_by:
+  - driver-sdi
+- id: dvd-shrink
+  name: DVD Shrink
+  since: '2004-07-25'
+  reason: Último release em 2004; não é mantido e tem baixa compatibilidade com Windows atual.
+  replaced_by: []
+- id: kaspersky-security-cloud
+  name: Kaspersky Security Cloud
+  since: '2022-08-04'
+  reason: Linha descontinuada em 2022; sucessores são Kaspersky Standard/Plus/Premium.
+  replaced_by: []
+- id: skype
+  name: Skype
+  since: '2025-05-05'
+  reason: Descontinuado pela Microsoft; dados e contatos migram para o Microsoft Teams Free.
+  replaced_by:
+  - microsoft-teams
+- id: unetbootin
+  name: UNetbootin
+  since: '2021-02-04'
+  reason: Sem novos releases desde 2021 (versão 702); projeto estagnado.
+  replaced_by:
+  - rufus
+  - ventoy
+  - balena-etcher
+- id: vmware-player-free
+  name: VMware Player Free
+  since: '2024-04-30'
+  reason: VMware Player foi descontinuado; o VMware Workstation Pro passou a ser gratuito para todos os usos.
+  replaced_by:
+  - vmware-workstation-pro
+  - oracle-virtualbox

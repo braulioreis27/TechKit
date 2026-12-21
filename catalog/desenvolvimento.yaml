@@ -1,0 +1,56 @@
+id: desenvolvimento
+name: Ferramentas de Desenvolvimento
+items:
+- id: android-studio
+  name: Android Studio
+  homepage: https://developer.android.com/studio?hl=pt-br&auto_signin=false
+  winget: Google.AndroidStudio
+  choco: androidstudio
+- id: dev-cpp
+  name: Dev-C++
+  homepage: https://github.com/Embarcadero/Dev-Cpp
+  winget: Orwell.Dev-C++
+  choco: orwelldevcpp
+- id: git
+  name: Git
+  homepage: https://git-scm.com/downloads/
+  winget: Git.Git
+  choco: git
+- id: github-desktop
+  name: GitHub Desktop
+  homepage: https://desktop.github.com/download/
+  winget: GitHub.GitHubDesktop
+  choco: github-desktop
+- id: lazarus
+  name: Lazarus
+  homepage: https://www.lazarus-ide.org/index.php?page=downloads
+  winget: Lazarus.Lazarus
+  choco: lazarus
+- id: netbeans
+  name: NetBeans
+  homepage: https://netbeans.apache.org/front/main/download/
+  winget: Apache.NetBeans
+  choco: netbeans
+- id: notepad-plus-plus
+  name: Notepad++
+  homepage: https://notepad-plus-plus.org/downloads/
+  winget: Notepad++.Notepad++
+  choco: notepadplusplus
+- id: visual-studio-code
+  name: Visual Studio Code
+  homepage: https://code.visualstudio.com/download
+  winget: Microsoft.VisualStudioCode
+  choco: vscode
+- id: wamp-server
+  name: WAMP Server
+  homepage: https://wampserver.aviatechno.net
+  choco: wamp-server
+- id: xampp
+  name: XAMPP
+  homepage: https://www.apachefriends.org/pt_br/download.html
+  winget: ApacheFriends.Xampp
+- id: sublime-text
+  name: Sublime Text 4
+  homepage: https://www.sublimetext.com/download
+  winget: SublimeHQ.SublimeText.4
+  choco: sublimetext4

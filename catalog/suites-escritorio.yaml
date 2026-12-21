@@ -1,0 +1,13 @@
+id: suites-escritorio
+name: Suítes de Escritório
+items:
+- id: libreoffice
+  name: LibreOffice
+  homepage: https://www.libreoffice.org/download/
+  winget: TheDocumentFoundation.LibreOffice
+  choco: libreoffice-fresh
+- id: onlyoffice-desktop
+  name: OnlyOffice Desktop
+  homepage: https://www.onlyoffice.com/pt/download-desktop
+  winget: ONLYOFFICE.DesktopEditors
+  choco: onlyoffice

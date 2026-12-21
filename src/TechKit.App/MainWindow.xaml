@@ -1,0 +1,26 @@
+<Window x:Class="TechKit.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TechKit"
+        Width="960"
+        Height="640"
+        MinWidth="720"
+        MinHeight="480"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="24">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="TechKit"
+                       FontSize="42"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center" />
+            <TextBlock Text="Instalador de softwares para Windows"
+                       FontSize="16"
+                       Margin="0,8,0,24"
+                       HorizontalAlignment="Center" />
+            <TextBlock Text="Fase 0 concluída: catálogo YAML, linkcheck e relatórios.
+A interface completa (catálogo, kits, atualizações e log) chega na Fase 2."
+                       TextAlignment="Center"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+    </Grid>
+</Window>

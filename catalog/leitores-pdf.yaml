@@ -1,0 +1,13 @@
+id: leitores-pdf
+name: Leitores de PDF
+items:
+- id: adobe-acrobat-reader-dc
+  name: Adobe Acrobat Reader DC
+  homepage: https://get.adobe.com/br/reader/otherversions
+  winget: Adobe.Acrobat.Reader.64-bit
+  choco: adobereader
+- id: foxit-pdf-reader
+  name: Foxit PDF Reader
+  homepage: https://www.foxit.com/pt/downloads/
+  winget: Foxit.FoxitReader
+  choco: foxitreader

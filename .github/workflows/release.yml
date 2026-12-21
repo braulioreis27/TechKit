@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Publicar executável Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restaurar
+        run: dotnet restore src/TechKit.App/TechKit.App.csproj -r win-x64
+
+      - name: Publicar single-file self-contained
+        run: >
+          dotnet publish src/TechKit.App/TechKit.App.csproj
+          -c Release -r win-x64 --self-contained true --no-restore
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:DebugType=none
+          -p:DebugSymbols=false
+          -o publish
+
+      - name: Empacotar e gerar SHA-256
+        shell: pwsh
+        run: |
+          Compress-Archive -Path publish\TechKit.exe -DestinationPath TechKit-win-x64.zip -Force
+          $hash = (Get-FileHash TechKit-win-x64.zip -Algorithm SHA256).Hash.ToLower()
+          "$hash  TechKit-win-x64.zip" | Out-File -Encoding ascii SHA256SUMS.txt
+
+      - name: Criar release no GitHub
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ github.ref_name }}" `
+            TechKit-win-x64.zip SHA256SUMS.txt `
+            --title "TechKit ${{ github.ref_name }}" `
+            --notes "Release automática de ${{ github.ref_name }}. Consulte docs/ e CHANGELOG.md." `
+            --generate-notes

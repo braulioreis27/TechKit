@@ -1,0 +1,29 @@
+id: redes
+name: Ferramentas de Redes
+items:
+- id: dns-jumper
+  name: DNS Jumper
+  homepage: https://www.sordum.org/7952/dns-jumper-v2-3/
+  subcategory: DNS
+- id: dns-lock
+  name: DNS Lock
+  homepage: https://www.sordum.org/9432/dns-lock-v1-5/
+  subcategory: DNS
+- id: dns-benchmark
+  name: DNS Benchmark
+  homepage: https://www.grc.com/dns/benchmark.htm
+  subcategory: DNS
+- id: advanced-ip-scanner
+  name: Advanced IP Scanner
+  homepage: https://www.advanced-ip-scanner.com/br/
+  choco: advanced-ip-scanner
+  subcategory: Scanner de Rede
+- id: angry-ip-scanner
+  name: Angry IP Scanner
+  homepage: https://angryip.org/download/#windows
+  subcategory: Scanner de Rede
+- id: wireshark
+  name: Wireshark
+  homepage: https://www.wireshark.org/download.html
+  choco: wireshark
+  subcategory: Scanner de Rede

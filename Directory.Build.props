@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <NeutralLanguage>pt-BR</NeutralLanguage>
+    <Product>TechKit</Product>
+    <Authors>braulioreis27</Authors>
+    <Copyright>Copyright (c) 2026 braulioreis27</Copyright>
+    <RepositoryUrl>https://github.com/braulioreis27/TechKit</RepositoryUrl>
+  </PropertyGroup>
+</Project>

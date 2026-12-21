@@ -1,0 +1,13 @@
+id: desinstalacao
+name: Desinstalação de Softwares
+items:
+- id: geek-uninstaller
+  name: Geek Uninstaller
+  homepage: https://geekuninstaller.com/download
+  winget: GeekUninstaller.GeekUninstaller
+  choco: geekuninstaller
+- id: revo-uninstaller
+  name: Revo Uninstaller
+  homepage: https://www.revouninstaller.com/br/revo-uninstaller-free-download/
+  winget: RevoUninstaller.RevoUninstaller
+  choco: revo-uninstaller

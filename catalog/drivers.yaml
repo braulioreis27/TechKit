@@ -1,0 +1,44 @@
+id: drivers
+name: Ferramentas de Drivers
+items:
+- id: display-driver-uninstaller
+  name: Display Driver Uninstaller (DDU)
+  homepage: https://www.guru3d.com/story/download-display-driver-uninstaller-download-version-17-8-6/
+  winget: Wagnardsoft.DisplayDriverUninstaller
+  choco: ddu
+  subcategory: Remoção de Drivers
+- id: driver-store-explorer
+  name: Driver Store Explorer
+  homepage: https://github.com/lostindark/DriverStoreExplorer
+  choco: rapr
+  subcategory: Remoção de Drivers
+- id: 3dp-net
+  name: 3DP Net
+  homepage: https://www.3dpchip.com/3dpchip/3dp/net_down_pt_br.php
+  subcategory: Atualização de Drivers
+- id: driver-cloud
+  name: Driver Cloud
+  homepage: https://www.driverscloud.com/pt/my-drivers
+  subcategory: Atualização de Drivers
+- id: driver-sdi
+  name: Driver SDI
+  homepage: https://sdi-tool.org/download
+  subcategory: Atualização de Drivers
+- id: driver-amd-ryzen-5-3500u
+  name: Driver AMD Ryzen 5 3500U
+  homepage: https://www.amd.com/pt/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-5-3500u.html
+  subcategory: Atualização de Drivers
+- id: driver-asus-m515d
+  name: Driver ASUS M515D
+  homepage: https://www.asus.com/br/supportonly/m515da/helpdesk_download/
+  subcategory: Atualização de Drivers
+- id: logi-options-plus
+  name: Logi Options+
+  homepage: https://www.logitech.com/pt-br/software/logi-options-plus
+  winget: Logitech.OptionsPlus
+  choco: logioptionsplus
+  subcategory: Atualização de Drivers
+- id: driver-backup
+  name: Driver Backup!
+  homepage: https://sourceforge.net/projects/drvback
+  subcategory: Backup de Drivers

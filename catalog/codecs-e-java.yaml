@@ -1,0 +1,32 @@
+id: codecs-e-java
+name: Ferramentas de Codecs e Java
+items:
+- id: visual-cpp-redistributable
+  name: Visual C++ Redistributable (x64)
+  homepage: https://learn.microsoft.com/pt-br/cpp/windows/latest-supported-vc-redist?view=msvc-170
+  winget: Microsoft.VCRedist.2015+.x64
+  choco: vcredist-all
+- id: dotnet-desktop-runtime
+  name: .NET Desktop Runtime 10 (LTS)
+  homepage: https://dotnet.microsoft.com/pt-br/download/dotnet/10.0
+  winget: Microsoft.DotNet.DesktopRuntime.10
+  choco: dotnet-10.0-desktopruntime
+  tags:
+  - runtime
+  - dotnet
+- id: k-lite-codec-pack-full
+  name: K-Lite Codec Pack Full
+  homepage: https://codecguide.com/download_k-lite_codec_pack_full.htm
+  winget: CodecGuide.K-LiteCodecPack.Full
+  choco: k-litecodecpackfull
+- id: eclipse-temurin-jre
+  name: Eclipse Temurin JRE 25 (LTS)
+  homepage: https://adoptium.net/pt-BR/temurin/releases?os=windows&arch=x64&package=jre
+  winget: EclipseAdoptium.Temurin.25.JRE
+  choco: temurin25jre
+  tags:
+  - java
+  - runtime
+- id: visual-cpp-redistributable-all-in-one
+  name: Visual C++ Redistributable All-in-One
+  homepage: https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/

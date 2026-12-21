@@ -1,0 +1,20 @@
+id: android-ios
+name: Ferramentas de Android & iOS
+items:
+- id: adb-app-control
+  name: ADB App Control
+  homepage: https://adbappcontrol.com/en/#download
+  winget: CyberCat.ADBAppControl
+- id: platform-tools
+  name: Android Platform Tools
+  homepage: https://developer.android.com/tools/releases/platform-tools?hl=pt-br&auto_signin=false
+  winget: Google.PlatformTools
+- id: scrcpy
+  name: Scrcpy
+  homepage: https://github.com/Genymobile/scrcpy
+  winget: Genymobile.scrcpy
+- id: itunes
+  name: iTunes
+  homepage: https://www.apple.com/br/itunes/
+  winget: Apple.iTunes
+  choco: itunes

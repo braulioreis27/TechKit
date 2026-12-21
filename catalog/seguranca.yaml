@@ -1,0 +1,68 @@
+id: seguranca
+name: Ferramentas de Segurança
+items:
+- id: adwcleaner
+  name: AdwCleaner
+  homepage: https://www.malwarebytes.com/pt-br/adwcleaner
+  winget: Malwarebytes.AdwCleaner
+  choco: adwcleaner
+  subcategory: Anti-spyware & Adware
+- id: kaspersky-virus-removal-tool
+  name: Kaspersky Vírus Remover Tools
+  homepage: https://www.kaspersky.com.br/downloads/free-virus-removal-tool
+  subcategory: Anti-spyware & Adware
+- id: malwarebytes
+  name: Malwarebytes
+  homepage: https://www.malwarebytes.com/pt-br/mwb-download
+  winget: Malwarebytes.Malwarebytes
+  choco: malwarebytes
+  subcategory: Anti-spyware & Adware
+- id: trellix-stinger
+  name: Trellix Stinger
+  homepage: https://www.trellix.com/downloads/free-tools/stinger
+  choco: stinger
+  subcategory: Anti-spyware & Adware
+- id: super-anti-spyware
+  name: Super Anti-Spyware
+  homepage: https://www.superantispyware.com/
+  subcategory: Anti-spyware & Adware
+- id: loaris-trojan-remover
+  name: Loaris Trojan Remover
+  homepage: https://loaris.app/
+  subcategory: Anti-spyware & Adware
+- id: spybot-search-e-destroy
+  name: Spybot - Search & Destroy
+  homepage: https://www.safer-networking.org/products/spybot-free-edition/
+  subcategory: Anti-spyware & Adware
+- id: avira
+  name: Avira
+  homepage: https://www.avira.com/pt-br/downloads
+  choco: avirafreeantivirus
+  subcategory: Antivírus
+- id: avast-free-antivirus
+  name: Avast Free Antivirus
+  homepage: https://www.avast.com/pt-br/free-antivirus-download#pc
+  choco: avastfreeantivirus
+  subcategory: Antivírus
+- id: avg-free-antivirus
+  name: AVG Free Antivirus
+  homepage: https://www.avg.com/pt-br/free-antivirus-download#pc
+  choco: avgantivirusfree
+  subcategory: Antivírus
+- id: bitdefender-free-antivirus
+  name: Bitdefender Free Antivirus
+  homepage: https://www.bitdefender.com/pt-br/consumer/downloads
+  winget: Bitdefender.Bitdefender
+  choco: bitdefenderavfree
+  subcategory: Antivírus
+- id: panda-free-antivirus
+  name: Panda Free Antivirus
+  homepage: https://www.pandasecurity.com/pt/homeusers/free-antivirus/
+  choco: pandafreeantivirus
+  subcategory: Antivírus
+- id: bitwarden-desktop
+  name: Bitwarden Desktop
+  homepage: https://bitwarden.com/download/
+  winget: Bitwarden.Bitwarden
+  choco: bitwarden
+  subcategory: Autenticação

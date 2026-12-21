@@ -1,0 +1,126 @@
+# TechKit
+
+Instalador de softwares para **Windows**, leve e organizado, que unifica os
+projetos legados **SystemTI** e **Projeto-Softwares** em um único aplicativo
+C# / .NET 10 LTS + WPF (MVVM).
+
+- **Instalação**: prioriza **winget** e **Chocolatey**; quando não existe pacote,
+  abre o **site oficial** ou baixa o instalador de uma URL direta verificada.
+- **Catálogo versionado**: `catalog/*.yaml` é a fonte única de verdade.
+- **Confiabilidade**: descontinuados vão para `catalog/_retired.yaml` com motivo
+  e substitutos; links são verificados semanalmente no CI.
+- **Segurança**: sem TeraBox, ativadores ou binários redistribuídos; downloads
+  apenas HTTPS e com verificação de assinatura/hash no app (Fase 3).
+- **Licença**: GPL-3.0 OR LATER (veja [LICENSE](LICENSE)).
+
+## Status
+
+| Fase | Conteúdo | Situação |
+|------|----------|----------|
+| 0 | Estrutura do repositório, solução .NET 10, licença, CI e documentação | ✅ Concluída |
+| 1 | Catálogo YAML (149 itens), kits, aposentados, relatórios de links e migração | ✅ Concluída |
+| 2 | `TechKit.Core` (catálogo, winget/choco, downloads, logs) + testes | ⏳ Próxima |
+| 3 | `TechKit.App` WPF MVVM (catálogo, kits, atualizações, log, elevação) | ⏳ Planejada |
+| 4 | CLI completa, release single-file assinado e documentação final | ⏳ Planejada |
+
+Relatórios da fase atual:
+
+- [Menu_Principal.md](docs/Menu_Principal.md) — catálogo documentado
+- [LINK-REPORT.md](docs/LINK-REPORT.md) — verificação dos 149 links oficiais
+- [MIGRACAO.md](docs/MIGRACAO.md) — o que veio dos repositórios antigos, correções e remoções
+- [STATUS.md](docs/STATUS.md) — cobertura de pacotes por categoria
+- [ADR 0001](docs/adr/0001-stack.md) e [ADR 0002](docs/adr/0002-catalogo-yaml.md)
+
+## Estrutura do repositório
+
+```text
+catalog/                 catálogo YAML (*.yaml), _retired.yaml, _removed.yaml, link-status.json
+catalog/kits/            perfis de instalação em lote
+docs/                    documentação gerada e ADRs
+legacy/                  fontes Python/Bat antigas (somente referência, sem executáveis)
+src/TechKit.Core/        domínio: catálogo, pacotes, instalação, downloads, logs
+src/TechKit.Cli/         interface de linha de comando
+src/TechKit.App/         aplicativo WPF (MVVM)
+tests/                   testes unitários (xUnit)
+tools/                   migração, validação do catálogo e linkcheck (Python)
+.github/workflows/       CI, linkcheck semanal e release
+```
+
+## Pré-requisitos
+
+- **Windows 10/11** para executar/compilar o app WPF (o build WPF não roda em Linux).
+- **.NET SDK 10.0** para compilar Core, CLI e testes (Linux ou Windows).
+- **Python 3.10+** com `PyYAML` para os scripts de catálogo.
+
+## Como compilar
+
+```bash
+# Core, CLI e testes (Linux ou Windows)
+dotnet restore src/TechKit.Cli/TechKit.Cli.csproj
+dotnet build src/TechKit.Cli/TechKit.Cli.csproj -c Release --no-restore
+dotnet test tests/TechKit.Core.Tests/TechKit.Core.Tests.csproj -c Release --no-restore
+
+# App WPF (somente Windows)
+dotnet build src/TechKit.App/TechKit.App.csproj -c Release
+```
+
+## Catálogo em YAML
+
+Cada arquivo `catalog/<categoria>.yaml` segue o formato:
+
+```yaml
+id: comunicacao
+name: Ferramentas de Comunicação
+items:
+  - id: microsoft-teams
+    name: Microsoft Teams
+    homepage: https://www.microsoft.com/pt-br/microsoft-teams/free
+    winget: Microsoft.Teams
+    choco: microsoft-teams.install
+```
+
+Campos opcionais: `download`, `download_args`, `sha256`, `requires_admin`,
+`subcategory`, `notes`, `tags`.
+
+- `catalog/_retired.yaml` lista os descontinuados (fora do app) com `since`,
+  `reason` e `replaced_by`.
+- `catalog/_removed.yaml` registra o que saiu por política (TeraBox, ativadores,
+  bios-pw.org) para auditoria.
+- `catalog/kits/*.yaml` definem os perfis de instalação.
+
+## Ferramentas do catálogo
+
+```bash
+python3 -m pip install -r tools/requirements.txt
+
+# Regerar catálogo, kits e docs a partir do Menu_Principal.md legado
+# (por padrão lê ../SystemTI/Sofwares/Menu_Principal.md; use --source-md para outro caminho)
+python3 tools/migrate/import_catalog.py
+
+# Validar schema, IDs, links proibidos, kits e (opcional) pacotes Chocolatey
+python3 tools/migrate/validate_catalog.py --check-packages
+
+# Verificar links oficiais e gerar docs/LINK-REPORT.md + catalog/link-status.json
+python3 tools/linkcheck.py --fail-on-broken
+```
+
+## Regras editoriais
+
+- Links sempre `https://` e da fonte oficial do fabricante.
+- IDs winget sem versão fixa (exceções documentadas no validador).
+- Proibido: TeraBox, ativadores (MAS/massgrave), `bios-pw.org` e binários de terceiros.
+- Itens sem winget/choco continuam válidos pelo link oficial; itens descontinuados
+  não ficam no catálogo ativo.
+
+## Legado
+
+As fontes antigas (`my_softwares_dev.py`, versão anterior e os `.bat`) foram
+copiadas para `legacy/` apenas para consulta e rastreabilidade. Nenhum `.exe`,
+`.rar` ou `.zip` foi trazido, e a pasta de ativadores do legado Bat foi omitida.
+Os repositórios `SystemTI` e `Projeto-Softwares` permanecem intactos.
+
+## Contribuição e segurança
+
+Veja [CONTRIBUTING.md](CONTRIBUTING.md) e [SECURITY.md](SECURITY.md).
+Commits seguem Conventional Commits; releases seguem SemVer 2.0.0 e o histórico
+de mudanças fica em [CHANGELOG.md](CHANGELOG.md).
