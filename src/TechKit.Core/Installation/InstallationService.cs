@@ -182,7 +182,28 @@ public sealed class InstallationService : IInstallationService
         foreach (var itemId in kit.Items)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var item = _catalog.GetItem(itemId);
+            if (!_catalog.TryGetItem(itemId, out var item))
+            {
+                // Item ausente é reportado como falha explícita (sem exceção), mantendo a
+                // contagem de resultados alinhada com a definição do kit.
+                var missing = new CatalogItem { Id = itemId, Name = itemId, Homepage = string.Empty };
+                var failed = Complete(
+                    missing,
+                    null,
+                    OperationOutcome.Failed,
+                    null,
+                    $"Item do kit não encontrado no catálogo: '{itemId}'.",
+                    Stopwatch.StartNew(),
+                    options);
+                results.Add(failed);
+                if (!options.ContinueOnError)
+                {
+                    break;
+                }
+
+                continue;
+            }
+
             var result = await InstallItemAsync(item, options, cancellationToken).ConfigureAwait(false);
             results.Add(result);
 

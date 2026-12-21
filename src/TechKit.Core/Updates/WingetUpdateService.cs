@@ -30,6 +30,14 @@ public sealed partial class WingetUpdateService : IUpdateService
     private static readonly TimeSpan CheckTimeout = TimeSpan.FromMinutes(3);
     private static readonly TimeSpan UpgradeTimeout = TimeSpan.FromMinutes(45);
 
+    // Palavras de cabeçalho em inglês e português; usadas apenas no fallback sem separador.
+    private static readonly HashSet<string> HeaderTokens = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "Name", "Nome", "Id", "Identificador", "Identifier",
+        "Version", "Versão", "Versao", "Available", "Disponível", "Disponivel",
+        "Source", "Origem", "Package", "Pacote",
+    };
+
     private readonly IProcessRunner _processRunner;
     private readonly ISystemEnvironment _environment;
 
@@ -200,7 +208,7 @@ public sealed partial class WingetUpdateService : IUpdateService
             }
 
             var parts = ColumnSplitRegex().Split(line.Trim());
-            if (parts.Length < 5)
+            if (parts.Length < 5 || LooksLikeHeader(parts))
             {
                 continue;
             }
@@ -215,6 +223,20 @@ public sealed partial class WingetUpdateService : IUpdateService
         }
 
         return updates;
+    }
+
+    private static bool LooksLikeHeader(string[] parts)
+    {
+        var limit = Math.Min(parts.Length, 5);
+        for (var i = 0; i < limit; i++)
+        {
+            if (HeaderTokens.Contains(parts[i].Trim()))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private string RequireWinget()

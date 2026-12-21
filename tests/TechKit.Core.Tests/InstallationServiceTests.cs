@@ -355,6 +355,55 @@ public sealed class InstallationServiceTests
     }
 
     [Fact]
+    public async Task KitReportsMissingItemAsFailureInsteadOfThrowing()
+    {
+        using var temp = new TempDirectory();
+        var items = new[]
+        {
+            TestCatalog.Item(id: "a", winget: "A.App"),
+            TestCatalog.Item(id: "b", winget: "B.App"),
+        };
+        using var fixture = CreateFixture(CatalogWith(items), temp);
+        fixture.Environment.Executables.Add("winget");
+        var kit = new KitDefinition { Id = "kit", Name = "Kit", Items = ["a", "inexistente", "b"] };
+
+        var result = await fixture.Service.InstallKitAsync(kit, new InstallOptions());
+
+        Assert.True(result.HasFailures);
+        Assert.False(result.Succeeded);
+        Assert.Equal(2, result.Results.Count);
+        var missing = result.Results[1];
+        Assert.Equal("inexistente", missing.Item.Id);
+        Assert.Equal(OperationOutcome.Failed, missing.Outcome);
+        Assert.Contains("não encontrado no catálogo", missing.Detail, StringComparison.Ordinal);
+        Assert.Single(fixture.Runner.Requests);
+        Assert.Equal(2, fixture.Log.Entries.Count);
+        Assert.Equal(OperationOutcome.Failed, fixture.Log.Entries[1].Outcome);
+    }
+
+    [Fact]
+    public async Task KitContinuesAfterMissingItemWhenRequested()
+    {
+        using var temp = new TempDirectory();
+        var items = new[]
+        {
+            TestCatalog.Item(id: "a", winget: "A.App"),
+            TestCatalog.Item(id: "b", winget: "B.App"),
+        };
+        using var fixture = CreateFixture(CatalogWith(items), temp);
+        fixture.Environment.Executables.Add("winget");
+        var kit = new KitDefinition { Id = "kit", Name = "Kit", Items = ["inexistente", "a", "b"] };
+
+        var result = await fixture.Service.InstallKitAsync(kit, new InstallOptions { ContinueOnError = true });
+
+        Assert.Equal(3, result.Results.Count);
+        Assert.Equal(OperationOutcome.Failed, result.Results[0].Outcome);
+        Assert.Equal(OperationOutcome.Succeeded, result.Results[1].Outcome);
+        Assert.Equal(OperationOutcome.Succeeded, result.Results[2].Outcome);
+        Assert.Equal(2, fixture.Runner.Requests.Count);
+    }
+
+    [Fact]
     public async Task ReportsProgressPhases()
     {
         using var temp = new TempDirectory();

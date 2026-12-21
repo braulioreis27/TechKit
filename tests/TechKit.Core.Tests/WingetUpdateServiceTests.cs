@@ -74,6 +74,34 @@ public sealed class WingetUpdateServiceTests
     }
 
     [Fact]
+    public void WhitespaceFallbackSkipsLocalizedHeaderAndSummaryLines()
+    {
+        var output = """
+            Nome                          Identificador             Versão       Disponível   Origem
+            Mozilla Firefox               Mozilla.Firefox           120.0        121.0        winget
+            1 atualização disponível.
+            """;
+
+        var update = Assert.Single(WingetUpdateService.ParseUpgradeOutput(output));
+
+        Assert.Equal("Mozilla.Firefox", update.PackageId);
+        Assert.Equal("Mozilla Firefox", update.Name);
+    }
+
+    [Fact]
+    public void WhitespaceFallbackSkipsEnglishHeader()
+    {
+        var output = """
+            Name                          Id                        Version      Available    Source
+            Mozilla Firefox               Mozilla.Firefox           120.0        121.0        winget
+            """;
+
+        var update = Assert.Single(WingetUpdateService.ParseUpgradeOutput(output));
+
+        Assert.Equal("Mozilla.Firefox", update.PackageId);
+    }
+
+    [Fact]
     public async Task CheckUpdatesRunsWingetUpgrade()
     {
         var runner = new FakeProcessRunner
