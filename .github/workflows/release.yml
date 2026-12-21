@@ -10,19 +10,36 @@ permissions:
 
 jobs:
   release:
-    name: Publicar executável Windows
+    name: Publicar executáveis Windows
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Validar tag x versão
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          [xml]$props = Get-Content Directory.Build.props
+          $version = @($props.Project.PropertyGroup | ForEach-Object { $_.Version } | Where-Object { $_ }) |
+            Select-Object -First 1
+          if (-not $version) {
+            throw "Versão não definida em Directory.Build.props."
+          }
+          if ($tag -ne "v$version") {
+            throw "A tag '$tag' não corresponde à versão 'v$version' de Directory.Build.props."
+          }
+          Write-Host "Tag $tag confere com a versão $version."
 
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "10.0.x"
 
       - name: Restaurar
-        run: dotnet restore src/TechKit.App/TechKit.App.csproj -r win-x64
+        run: |
+          dotnet restore src/TechKit.App/TechKit.App.csproj -r win-x64
+          dotnet restore src/TechKit.Cli/TechKit.Cli.csproj -r win-x64
 
-      - name: Publicar single-file self-contained
+      - name: Publicar app single-file self-contained
         run: >
           dotnet publish src/TechKit.App/TechKit.App.csproj
           -c Release -r win-x64 --self-contained true --no-restore
@@ -33,12 +50,74 @@ jobs:
           -p:DebugSymbols=false
           -o publish
 
-      - name: Empacotar (app + catálogo) e gerar SHA-256
+      - name: Publicar CLI single-file self-contained
+        run: >
+          dotnet publish src/TechKit.Cli/TechKit.Cli.csproj
+          -c Release -r win-x64 --self-contained true --no-restore
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:DebugType=none
+          -p:DebugSymbols=false
+          -o publish-cli
+
+      - name: Verificar certificado de assinatura
+        id: signing
+        shell: pwsh
+        env:
+          SIGNING_PFX_BASE64: ${{ secrets.SIGNING_PFX_BASE64 }}
+          SIGNING_PFX_PASSWORD: ${{ secrets.SIGNING_PFX_PASSWORD }}
+        run: |
+          $enabled = -not [string]::IsNullOrWhiteSpace($env:SIGNING_PFX_BASE64) -and
+            -not [string]::IsNullOrWhiteSpace($env:SIGNING_PFX_PASSWORD)
+          if (-not $enabled) {
+            Write-Host "::warning::SIGNING_PFX_BASE64/SIGNING_PFX_PASSWORD não configurados; release será publicado sem assinatura Authenticode."
+          }
+          "enabled=$($enabled.ToString().ToLowerInvariant())" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Assinar executáveis (Authenticode)
+        if: steps.signing.outputs.enabled == 'true'
+        shell: pwsh
+        env:
+          SIGNING_PFX_BASE64: ${{ secrets.SIGNING_PFX_BASE64 }}
+          SIGNING_PFX_PASSWORD: ${{ secrets.SIGNING_PFX_PASSWORD }}
+        run: |
+          $pfxPath = Join-Path $env:RUNNER_TEMP "techkit-signing.pfx"
+          [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:SIGNING_PFX_BASE64))
+          try {
+            $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" `
+              -ErrorAction SilentlyContinue |
+              Sort-Object FullName -Descending |
+              Select-Object -First 1
+            if (-not $signtool) {
+              throw "signtool.exe não encontrado no runner Windows."
+            }
+            foreach ($exe in @("publish\TechKit.exe", "publish-cli\techkit.exe")) {
+              & $signtool.FullName sign /f $pfxPath /p $env:SIGNING_PFX_PASSWORD `
+                /fd SHA256 /tr "http://timestamp.digicert.com" /td SHA256 $exe
+              if ($LASTEXITCODE -ne 0) {
+                throw "Falha ao assinar $exe (código $LASTEXITCODE)."
+              }
+              & $signtool.FullName verify /pa $exe
+              if ($LASTEXITCODE -ne 0) {
+                throw "Falha ao verificar a assinatura de $exe (código $LASTEXITCODE)."
+              }
+              Write-Host "Assinado e verificado: $exe"
+            }
+          } finally {
+            Remove-Item $pfxPath -Force -ErrorAction SilentlyContinue
+          }
+
+      - name: Empacotar (app + catálogo, CLI) e gerar SHA-256
         shell: pwsh
         run: |
           Compress-Archive -Path publish\* -DestinationPath TechKit-win-x64.zip -Force
-          $hash = (Get-FileHash TechKit-win-x64.zip -Algorithm SHA256).Hash.ToLower()
-          "$hash  TechKit-win-x64.zip" | Out-File -Encoding ascii SHA256SUMS.txt
+          Compress-Archive -Path publish-cli\* -DestinationPath techkit-win-x64.zip -Force
+          $lines = foreach ($file in @("TechKit-win-x64.zip", "techkit-win-x64.zip")) {
+            $hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
+            "$hash  $file"
+          }
+          $lines | Out-File -Encoding ascii SHA256SUMS.txt
 
       - name: Criar release no GitHub
         shell: pwsh
@@ -46,7 +125,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create "${{ github.ref_name }}" `
-            TechKit-win-x64.zip SHA256SUMS.txt `
+            TechKit-win-x64.zip techkit-win-x64.zip SHA256SUMS.txt `
             --title "TechKit ${{ github.ref_name }}" `
             --notes "Release automática de ${{ github.ref_name }}. Consulte docs/ e CHANGELOG.md." `
             --generate-notes
