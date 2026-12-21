@@ -14,7 +14,7 @@ o projeto adere a [SemVer 2.0.0](https://semver.org/lang/pt-BR/).
   `Menu_Principal.md` do SystemTI + extras do app Python legado).
 - 3 kits de instalação: `essenciais-clientes`, `perfil-br` e `perfil-servidor`.
 - `catalog/_retired.yaml` com 10 softwares descontinuados e seus substitutos.
-- `catalog/_removed.yaml` com 25 itens removidos por política (TeraBox, ativadores, bios-pw.org).
+- `catalog/_removed.yaml` com 23 itens removidos por política (TeraBox, ativadores, bios-pw.org).
 - Ferramentas Python: `import_catalog.py`, `validate_catalog.py` e `linkcheck.py`.
 - Relatórios gerados: `docs/Menu_Principal.md`, `docs/MIGRACAO.md`,
   `docs/STATUS.md`, `docs/LINK-REPORT.md` e `catalog/link-status.json`.
@@ -35,10 +35,11 @@ o projeto adere a [SemVer 2.0.0](https://semver.org/lang/pt-BR/).
 - **CLI (`techkit`)**: `version`, `list`, `categories`, `search`, `kits`, `kit`,
   `show` (inclui descontinuados), `validate`, `doctor [--json]` e
   `install [--kit] [--manager] [--dry-run] [--yes] [--continue-on-error]`.
-- **Testes**: 82 testes xUnit no Core cobrindo catálogo real e temporário,
+- **Testes**: 86 testes xUnit no Core cobrindo catálogo real e temporário,
   validador, resolução de estratégia, comandos, download seguro, assinatura,
-  logs, atualizações winget, instalação via gerenciadores, confirmação,
-  fallback ao site, kits e cancelamento.
+  logs, atualizações winget (incluindo fallback sem separador), instalação via
+  gerenciadores, confirmação, fallback ao site, kits (inclusive item ausente) e
+  cancelamento.
 - ADR 0003 (pipeline de instalação e downloads seguros).
 - **Fase 3 — UI WPF MVVM**:
   - `TechKit.Presentation` (net10.0, testável em Linux): `MainViewModel`
@@ -53,10 +54,28 @@ o projeto adere a [SemVer 2.0.0](https://semver.org/lang/pt-BR/).
   - Core: `IInstallationService`, `WingetUpdateService` (`upgrade --all` e
     `upgrade --id` com parser de tabela independente de idioma/ANSI),
     `OperationLogReader` (últimas linhas JSONL com leitura compartilhada).
-  - **Testes de Presentation**: 20 testes xUnit com fakes (total 102 testes),
-    cobrindo filtros, seleção, confirmação, dry-run, falhas, kits, cancelamento,
-    log, atualizações, elevação e abertura de site.
+  - **Testes de Presentation**: 27 testes xUnit com fakes (total 113 testes),
+    cobrindo filtros, seleção, confirmação, dry-run, falhas, kits, itens
+    administrativos, dispatch da UI, cancelamento, log, atualizações, elevação e
+    abertura de site.
 - ADR 0004 (UI WPF MVVM com ViewModels testáveis).
+
+### Fixed
+
+- Kit com item ausente no catálogo deixa de lançar exceção: o `InstallationService`
+  reporta falha explícita por item, a aba Kits exibe o aviso e o resumo usa a
+  contagem correta.
+- Fallback do parser de `winget upgrade` (sem linha separadora) ignora cabeçalhos
+  localizados e linhas de resumo.
+- Itens `requires_admin` agora têm coluna **Admin** na grade e confirmação antes
+  de instalar sem elevação.
+- Botão **Site** pede confirmação via `IDialogService` antes de abrir o navegador.
+- Cancelamento durante a leitura final do log não marca mais como cancelada uma
+  operação concluída.
+- `InitializeAsync` não deixa mais exceções escaparem na carga do histórico.
+- Simulação (dry-run) movida para o cabeçalho, valendo também para a aba Kits.
+- `MainViewModel` dividido em arquivos parciais por responsabilidade e o
+  diretório do catálogo deixou de ser registrado como `string` no DI.
 
 ### Changed
 

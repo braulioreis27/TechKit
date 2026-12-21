@@ -29,6 +29,7 @@ Relatórios da fase atual:
 - [LINK-REPORT.md](docs/LINK-REPORT.md) — verificação dos 149 links oficiais
 - [MIGRACAO.md](docs/MIGRACAO.md) — o que veio dos repositórios antigos, correções e remoções
 - [STATUS.md](docs/STATUS.md) — cobertura de pacotes por categoria
+- [SMOKE-TEST.md](docs/SMOKE-TEST.md) — checklist de validação manual no Windows
 - [ADR 0001](docs/adr/0001-stack.md), [ADR 0002](docs/adr/0002-catalogo-yaml.md),
   [ADR 0003](docs/adr/0003-instalacao.md) e [ADR 0004](docs/adr/0004-ui-mvvm.md)
 
@@ -78,10 +79,11 @@ encontra o catálogo ao lado de si (ou via `TECHKIT_CATALOG` / `--catalog` no CL
 O executável `TechKit.exe` abre a janela principal com quatro abas:
 
 - **Catálogo**: filtro por categoria, busca (nome, id, categoria, pacote, tags,
-  notas), seleção múltipla, `Simulação (--dry-run)`, status individual e link
-  para o site oficial.
+  notas), seleção múltipla, `Simulação (--dry-run)` no cabeçalho (vale para
+  todas as abas), coluna **Admin** para itens que exigem administrador, status
+  individual e link para o site oficial.
 - **Kits**: perfis `essenciais-clientes`, `perfil-br` e `perfil-servidor` com
-  instalação em lote.
+  instalação em lote; itens ausentes no catálogo aparecem destacados.
 - **Atualizações**: consulta `winget upgrade`, atualização individual ou de
   todos os pacotes via winget (com confirmação e log).
 - **Atividade e Log**: eventos da sessão e últimas 200 operações gravadas em
@@ -90,7 +92,9 @@ O executável `TechKit.exe` abre a janela principal com quatro abas:
 Confirmações de download direto, abertura de site e atualizações usam diálogos
 modais; downloads só ocorrem após confirmação e verificação SHA-256/assinatura
 Authenticode. Itens que exigem administrador podem ser instalados reiniciando o
-app via UAC pelo botão **Executar como administrador**.
+app via UAC pelo botão **Executar como administrador**; sem elevação, a UI avisa
+antes de prosseguir. Antes de cada release, siga o
+[checklist de validação manual no Windows](docs/SMOKE-TEST.md).
 
 ## CLI
 

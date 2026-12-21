@@ -56,15 +56,17 @@ DI e implementações de borda (diálogos, UAC, dispatcher).
 7. **Elevação**: itens `requires_admin` exigem processo administrador; a UI
    oferece um botão que inicia uma nova instância com UAC (`runas`) e encerra a
    atual em caso de sucesso.
-8. **Atualizações fora do fluxo de instalação**: `WingetUpdateService` registra
-   verificação/upgrade no mesmo `IOperationLog` (JSONL) e a aba é atualizada a
-   partir do arquivo.
+8. **Atualizações fora do fluxo de instalação**: `WingetUpdateService` executa
+   `winget upgrade`; o `MainViewModel` registra verificação/upgrade no mesmo
+   `IOperationLog` (JSONL) e a aba é atualizada a partir do arquivo.
 
 ## Consequências
 
-- Positivas: 20 testes de ViewModel rodam em Linux (total 102 testes com o
+- Positivas: 27 testes de ViewModel rodam em Linux (total 113 testes com o
   Core); o WPF fica fino e pode ser compilado/empacotado no CI Windows; o
-  instalador single-file leva o catálogo junto.
+  instalador single-file leva o catálogo junto. O `MainViewModel` é dividido em
+  arquivos parciais (`Catalog`, `Installation`, `Updates`, `Logs`) para manter
+  cada responsabilidade isolada sem alterar a API pública.
 - Negativas: o WPF real ainda depende de validação manual/CI em Windows para
   layout, UAC e `MessageBox`; `MainViewModel` precisa repassar progresso pelo
   dispatcher para evitar exceções de thread cruzada; atualizações dependem
