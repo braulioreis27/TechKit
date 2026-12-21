@@ -17,8 +17,8 @@
                        FontSize="16"
                        Margin="0,8,0,24"
                        HorizontalAlignment="Center" />
-            <TextBlock Text="Fase 0 concluída: catálogo YAML, linkcheck e relatórios.
-A interface completa (catálogo, kits, atualizações e log) chega na Fase 2."
+            <TextBlock Text="Fases 0-2 concluídas: catálogo YAML, núcleo de instalação e CLI.
+A interface completa (catálogo, kits, atualizações e log) chega na Fase 3."
                        TextAlignment="Center"
                        TextWrapping="Wrap" />
         </StackPanel>

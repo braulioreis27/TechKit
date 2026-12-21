@@ -44,6 +44,9 @@ jobs:
       - name: Restaurar
         run: dotnet restore src/TechKit.Cli/TechKit.Cli.csproj
 
+      - name: Restaurar testes
+        run: dotnet restore tests/TechKit.Core.Tests/TechKit.Core.Tests.csproj
+
       - name: Compilar (Release)
         run: dotnet build src/TechKit.Cli/TechKit.Cli.csproj -c Release --no-restore
 

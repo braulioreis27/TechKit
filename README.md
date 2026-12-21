@@ -19,8 +19,8 @@ C# / .NET 10 LTS + WPF (MVVM).
 |------|----------|----------|
 | 0 | Estrutura do repositório, solução .NET 10, licença, CI e documentação | ✅ Concluída |
 | 1 | Catálogo YAML (149 itens), kits, aposentados, relatórios de links e migração | ✅ Concluída |
-| 2 | `TechKit.Core` (catálogo, winget/choco, downloads, logs) + testes | ⏳ Próxima |
-| 3 | `TechKit.App` WPF MVVM (catálogo, kits, atualizações, log, elevação) | ⏳ Planejada |
+| 2 | `TechKit.Core` (catálogo, winget/choco, downloads seguros, logs) + testes + CLI | ✅ Concluída |
+| 3 | `TechKit.App` WPF MVVM (catálogo, kits, atualizações, log, elevação) | ⏳ Próxima |
 | 4 | CLI completa, release single-file assinado e documentação final | ⏳ Planejada |
 
 Relatórios da fase atual:
@@ -29,7 +29,7 @@ Relatórios da fase atual:
 - [LINK-REPORT.md](docs/LINK-REPORT.md) — verificação dos 149 links oficiais
 - [MIGRACAO.md](docs/MIGRACAO.md) — o que veio dos repositórios antigos, correções e remoções
 - [STATUS.md](docs/STATUS.md) — cobertura de pacotes por categoria
-- [ADR 0001](docs/adr/0001-stack.md) e [ADR 0002](docs/adr/0002-catalogo-yaml.md)
+- [ADR 0001](docs/adr/0001-stack.md), [ADR 0002](docs/adr/0002-catalogo-yaml.md) e [ADR 0003](docs/adr/0003-instalacao.md)
 
 ## Estrutura do repositório
 
@@ -57,12 +57,42 @@ tools/                   migração, validação do catálogo e linkcheck (Pytho
 ```bash
 # Core, CLI e testes (Linux ou Windows)
 dotnet restore src/TechKit.Cli/TechKit.Cli.csproj
+dotnet restore tests/TechKit.Core.Tests/TechKit.Core.Tests.csproj
 dotnet build src/TechKit.Cli/TechKit.Cli.csproj -c Release --no-restore
 dotnet test tests/TechKit.Core.Tests/TechKit.Core.Tests.csproj -c Release --no-restore
 
 # App WPF (somente Windows)
 dotnet build src/TechKit.App/TechKit.App.csproj -c Release
 ```
+
+## CLI
+
+A CLI funciona sem interface gráfica (útil para scripts e diagnóstico):
+
+```bash
+# Catálogo
+dotnet run --project src/TechKit.Cli -- list
+dotnet run --project src/TechKit.Cli -- list --category comunicacao
+dotnet run --project src/TechKit.Cli -- search teams
+dotnet run --project src/TechKit.Cli -- show skype
+dotnet run --project src/TechKit.Cli -- kits
+dotnet run --project src/TechKit.Cli -- kit essenciais-clientes
+
+# Diagnóstico e validação
+dotnet run --project src/TechKit.Cli -- doctor
+dotnet run --project src/TechKit.Cli -- validate
+
+# Instalação (winget → Chocolatey → download → site oficial)
+dotnet run --project src/TechKit.Cli -- install --dry-run google-chrome 7-zip
+dotnet run --project src/TechKit.Cli -- install google-chrome 7-zip --yes
+dotnet run --project src/TechKit.Cli -- install --kit essenciais-clientes --yes
+dotnet run --project src/TechKit.Cli -- install whatsapp --manager site
+```
+
+`--dry-run` mostra o plano sem executar nada. Downloads diretos exigem confirmação
+explícita (`--yes` ou resposta no terminal) e só são executados após verificar
+SHA-256 e/ou assinatura Authenticode; o log estruturado fica em
+`%LOCALAPPDATA%\TechKit\logs\operations.jsonl` (JSONL).
 
 ## Catálogo em YAML
 
