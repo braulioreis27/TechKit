@@ -9,6 +9,7 @@ Windows 10/11 real antes de cada release. Marque cada item com o resultado.
 - [ ] `dotnet build src/TechKit.App/TechKit.App.csproj -c Release -p:EnableWindowsTargeting=true` sem avisos.
 - [ ] `TechKit.exe` abre com o ícone da aplicação e o catálogo ao lado (`catalog/`).
 - [ ] `%LOCALAPPDATA%\TechKit\logs\operations.jsonl` é criado após a primeira operação.
+- [ ] `techkit version` exibe `0.2.0` (ou a versão atual de `Directory.Build.props`).
 - [ ] Abrir com o catálogo ausente exibe mensagem de erro clara e encerra sem travar.
 
 ## Catálogo
@@ -35,6 +36,15 @@ Windows 10/11 real antes de cada release. Marque cada item com o resultado.
 - [ ] Em uma máquina com pacotes desatualizados, a tabela lista nome, pacote, versões, origem e o botão **Atualizar**.
 - [ ] **Atualizar tudo** e **Atualizar** individual pedem confirmação; recusar não executa nada.
 - [ ] Falha do `winget` mostra diálogo de erro e é registrada no log.
+
+## CLI (`techkit.exe`)
+
+- [ ] `techkit version` exibe a versão de `Directory.Build.props` e `techkit help` lista `upgrade`/`update`.
+- [ ] `techkit upgrade` lista atualizações (ou informa que não há / que o winget não está disponível).
+- [ ] `techkit upgrade --json` gera JSON válido.
+- [ ] `techkit upgrade --all` e `techkit upgrade --id <pacote>` pedem confirmação; `--yes` pula a pergunta.
+- [ ] Operações de upgrade aparecem no mesmo `operations.jsonl` do app.
+- [ ] `techkit upgrade --all --yes` em máquina com pacotes desatualizados atualiza e retorna código 0.
 
 ## Atividade e Log
 

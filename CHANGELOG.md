@@ -7,6 +7,8 @@ o projeto adere a [SemVer 2.0.0](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-21
+
 ### Added
 
 - Estrutura do repositório TechKit (solução .NET 10, Core/CLI/App WPF/esqueleto de testes).
@@ -59,6 +61,20 @@ o projeto adere a [SemVer 2.0.0](https://semver.org/lang/pt-BR/).
     administrativos, dispatch da UI, cancelamento, log, atualizações, elevação e
     abertura de site.
 - ADR 0004 (UI WPF MVVM com ViewModels testáveis).
+- **Fase 4 — CLI completa e release**:
+  - Comandos `upgrade`/`update` na CLI: verificação (`--json`), atualização de
+    pacote (`--id <pacote>` ou id posicional) e de todos (`--all`), com
+    confirmação no terminal (`--yes` para pular) e registro no log JSONL.
+  - `TechKit.Cli.Tests` com 22 testes xUnit para parsing, confirmação, falhas,
+    log e versão (total: 135 testes com Core e Presentation).
+  - Versão centralizada em `Directory.Build.props` (`0.2.0`), lida do assembly
+    pela CLI (`techkit version`/`help`).
+  - `release.yml` valida a tag `vX.Y.Z` contra a versão, publica app e CLI
+    single-file self-contained, assina com Authenticode quando
+    `SIGNING_PFX_BASE64`/`SIGNING_PFX_PASSWORD` estão configurados (senão emite
+    aviso) e gera `SHA256SUMS.txt` para os dois zips.
+  - Guia [docs/RELEASE.md](docs/RELEASE.md) com fluxo de tag, secrets e
+    verificação de assinatura/hash.
 
 ### Fixed
 
@@ -85,8 +101,10 @@ o projeto adere a [SemVer 2.0.0](https://semver.org/lang/pt-BR/).
   `.NET Desktop Runtime 10`, Eclipse Temurin JRE 25, UniGetUI, Trellix Stinger.
 - Fonte legada Python/Bat movida para `legacy/`, sem executáveis e sem a pasta
   de ativadores.
-- CI agora executa os testes do Core e de Presentation; o release empacota o
-  `TechKit.exe` junto com o diretório `catalog/`.
+- CI agora executa os testes do Core, Presentation e CLI; o release empacota o
+  `TechKit.exe` junto com o diretório `catalog/` e o `techkit.exe` da CLI.
+- Indentação do `switch` em `src/TechKit.Cli/Program.cs` normalizada
+  (`dotnet format whitespace`).
 - Projeto `TechKit.App` deixou de ser placeholder e passou a referenciar
   `TechKit.Presentation`.
 

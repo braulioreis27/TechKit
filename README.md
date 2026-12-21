@@ -21,9 +21,11 @@ C# / .NET 10 LTS + WPF (MVVM).
 | 1 | Catálogo YAML (149 itens), kits, aposentados, relatórios de links e migração | ✅ Concluída |
 | 2 | `TechKit.Core` (catálogo, winget/choco, downloads seguros, logs) + testes + CLI | ✅ Concluída |
 | 3 | `TechKit.Presentation` + `TechKit.App` WPF MVVM (catálogo, kits, atualizações, log, elevação) | ✅ Concluída |
-| 4 | CLI completa, release single-file assinado e documentação final | ⏳ Próxima |
+| 4 | CLI completa, release single-file assinado e documentação final | ✅ Concluída |
 
-Relatórios da fase atual:
+Relatórios e guias:
+
+- [RELEASE.md](docs/RELEASE.md) — versionamento, tag, assinatura e publicação
 
 - [Menu_Principal.md](docs/Menu_Principal.md) — catálogo documentado
 - [LINK-REPORT.md](docs/LINK-REPORT.md) — verificação dos 149 links oficiais
@@ -62,10 +64,12 @@ tools/                   migração, validação do catálogo e linkcheck (Pytho
 dotnet restore src/TechKit.Cli/TechKit.Cli.csproj
 dotnet restore tests/TechKit.Core.Tests/TechKit.Core.Tests.csproj
 dotnet restore tests/TechKit.Presentation.Tests/TechKit.Presentation.Tests.csproj
+dotnet restore tests/TechKit.Cli.Tests/TechKit.Cli.Tests.csproj
 dotnet build src/TechKit.Cli/TechKit.Cli.csproj -c Release --no-restore
 dotnet build src/TechKit.Presentation/TechKit.Presentation.csproj -c Release --no-restore
 dotnet test tests/TechKit.Core.Tests/TechKit.Core.Tests.csproj -c Release --no-restore
 dotnet test tests/TechKit.Presentation.Tests/TechKit.Presentation.Tests.csproj -c Release --no-restore
+dotnet test tests/TechKit.Cli.Tests/TechKit.Cli.Tests.csproj -c Release --no-restore
 
 # App WPF (somente Windows; em Linux apenas valida compilação)
 dotnet build src/TechKit.App/TechKit.App.csproj -c Release -p:EnableWindowsTargeting=true
@@ -118,12 +122,26 @@ dotnet run --project src/TechKit.Cli -- install --dry-run google-chrome 7-zip
 dotnet run --project src/TechKit.Cli -- install google-chrome 7-zip --yes
 dotnet run --project src/TechKit.Cli -- install --kit essenciais-clientes --yes
 dotnet run --project src/TechKit.Cli -- install whatsapp --manager site
+
+# Atualizações via winget (upgrade ou update)
+dotnet run --project src/TechKit.Cli -- upgrade
+dotnet run --project src/TechKit.Cli -- upgrade --json
+dotnet run --project src/TechKit.Cli -- upgrade --id Mozilla.Firefox
+dotnet run --project src/TechKit.Cli -- upgrade --all --yes
 ```
 
 `--dry-run` mostra o plano sem executar nada. Downloads diretos exigem confirmação
 explícita (`--yes` ou resposta no terminal) e só são executados após verificar
 SHA-256 e/ou assinatura Authenticode; o log estruturado fica em
 `%LOCALAPPDATA%\TechKit\logs\operations.jsonl` (JSONL).
+
+`upgrade` sem opções apenas lista as atualizações disponíveis (`--json` para
+script). `--all` e `--id <pacote>` (ou o id posicional) aplicam atualizações e
+pedem confirmação no terminal, a menos que `--yes` seja informado. As operações
+também são gravadas no mesmo log JSONL do app.
+
+A versão exibida por `techkit version` vem de `Directory.Build.props`; o
+processo de tag e assinatura do release está em [docs/RELEASE.md](docs/RELEASE.md).
 
 ## Catálogo em YAML
 
