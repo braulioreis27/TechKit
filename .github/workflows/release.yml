@@ -33,10 +33,10 @@ jobs:
           -p:DebugSymbols=false
           -o publish
 
-      - name: Empacotar e gerar SHA-256
+      - name: Empacotar (app + catálogo) e gerar SHA-256
         shell: pwsh
         run: |
-          Compress-Archive -Path publish\TechKit.exe -DestinationPath TechKit-win-x64.zip -Force
+          Compress-Archive -Path publish\* -DestinationPath TechKit-win-x64.zip -Force
           $hash = (Get-FileHash TechKit-win-x64.zip -Algorithm SHA256).Hash.ToLower()
           "$hash  TechKit-win-x64.zip" | Out-File -Encoding ascii SHA256SUMS.txt
 

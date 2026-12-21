@@ -40,7 +40,7 @@ adulterados, executáveis baixados sem verificação e injeção de comandos.
      assinatura `Valid`; com `sha256` válido, aceita arquivo `NotSigned`/
      `Unsupported`; o instalador temporário é removido ao final;
    - itens `requires_admin` falham com mensagem clara se o processo não estiver
-     elevado (a elevação de UI/worker fica para a Fase 3).
+     elevado; a UI da Fase 3 oferece reinício via UAC (`Verb=runas`).
 6. **Logs** (`IOperationLog`): cada operação vira um `OperationLogEntry`
    (timestamp UTC, operação, alvo, resultado, exit code, duração, detalhe).
    `InMemoryOperationLog` serve UI/testes; `JsonLinesOperationLog` grava JSONL

@@ -10,7 +10,7 @@ C# / .NET 10 LTS + WPF (MVVM).
 - **Confiabilidade**: descontinuados vão para `catalog/_retired.yaml` com motivo
   e substitutos; links são verificados semanalmente no CI.
 - **Segurança**: sem TeraBox, ativadores ou binários redistribuídos; downloads
-  apenas HTTPS e com verificação de assinatura/hash no app (Fase 3).
+  apenas HTTPS e com verificação de assinatura/hash no app.
 - **Licença**: GPL-3.0 OR LATER (veja [LICENSE](LICENSE)).
 
 ## Status
@@ -20,8 +20,8 @@ C# / .NET 10 LTS + WPF (MVVM).
 | 0 | Estrutura do repositório, solução .NET 10, licença, CI e documentação | ✅ Concluída |
 | 1 | Catálogo YAML (149 itens), kits, aposentados, relatórios de links e migração | ✅ Concluída |
 | 2 | `TechKit.Core` (catálogo, winget/choco, downloads seguros, logs) + testes + CLI | ✅ Concluída |
-| 3 | `TechKit.App` WPF MVVM (catálogo, kits, atualizações, log, elevação) | ⏳ Próxima |
-| 4 | CLI completa, release single-file assinado e documentação final | ⏳ Planejada |
+| 3 | `TechKit.Presentation` + `TechKit.App` WPF MVVM (catálogo, kits, atualizações, log, elevação) | ✅ Concluída |
+| 4 | CLI completa, release single-file assinado e documentação final | ⏳ Próxima |
 
 Relatórios da fase atual:
 
@@ -29,7 +29,8 @@ Relatórios da fase atual:
 - [LINK-REPORT.md](docs/LINK-REPORT.md) — verificação dos 149 links oficiais
 - [MIGRACAO.md](docs/MIGRACAO.md) — o que veio dos repositórios antigos, correções e remoções
 - [STATUS.md](docs/STATUS.md) — cobertura de pacotes por categoria
-- [ADR 0001](docs/adr/0001-stack.md), [ADR 0002](docs/adr/0002-catalogo-yaml.md) e [ADR 0003](docs/adr/0003-instalacao.md)
+- [ADR 0001](docs/adr/0001-stack.md), [ADR 0002](docs/adr/0002-catalogo-yaml.md),
+  [ADR 0003](docs/adr/0003-instalacao.md) e [ADR 0004](docs/adr/0004-ui-mvvm.md)
 
 ## Estrutura do repositório
 
@@ -38,10 +39,11 @@ catalog/                 catálogo YAML (*.yaml), _retired.yaml, _removed.yaml, 
 catalog/kits/            perfis de instalação em lote
 docs/                    documentação gerada e ADRs
 legacy/                  fontes Python/Bat antigas (somente referência, sem executáveis)
-src/TechKit.Core/        domínio: catálogo, pacotes, instalação, downloads, logs
+src/TechKit.Core/        domínio: catálogo, pacotes, instalação, downloads, logs, atualizações
+src/TechKit.Presentation/ ViewModels MVVM, serviços de diálogo/elevação, formatação
 src/TechKit.Cli/         interface de linha de comando
-src/TechKit.App/         aplicativo WPF (MVVM)
-tests/                   testes unitários (xUnit)
+src/TechKit.App/         aplicativo WPF (views, tema, DI, implementações Windows)
+tests/                   testes unitários (Core/CLI e Presentation)
 tools/                   migração, validação do catálogo e linkcheck (Python)
 .github/workflows/       CI, linkcheck semanal e release
 ```
@@ -55,15 +57,40 @@ tools/                   migração, validação do catálogo e linkcheck (Pytho
 ## Como compilar
 
 ```bash
-# Core, CLI e testes (Linux ou Windows)
+# Core, Presentation, CLI e testes (Linux ou Windows)
 dotnet restore src/TechKit.Cli/TechKit.Cli.csproj
 dotnet restore tests/TechKit.Core.Tests/TechKit.Core.Tests.csproj
+dotnet restore tests/TechKit.Presentation.Tests/TechKit.Presentation.Tests.csproj
 dotnet build src/TechKit.Cli/TechKit.Cli.csproj -c Release --no-restore
+dotnet build src/TechKit.Presentation/TechKit.Presentation.csproj -c Release --no-restore
 dotnet test tests/TechKit.Core.Tests/TechKit.Core.Tests.csproj -c Release --no-restore
+dotnet test tests/TechKit.Presentation.Tests/TechKit.Presentation.Tests.csproj -c Release --no-restore
 
-# App WPF (somente Windows)
-dotnet build src/TechKit.App/TechKit.App.csproj -c Release
+# App WPF (somente Windows; em Linux apenas valida compilação)
+dotnet build src/TechKit.App/TechKit.App.csproj -c Release -p:EnableWindowsTargeting=true
 ```
+
+O build do app copia `catalog/` para o diretório de saída, então o executável
+encontra o catálogo ao lado de si (ou via `TECHKIT_CATALOG` / `--catalog` no CLI).
+
+## App WPF
+
+O executável `TechKit.exe` abre a janela principal com quatro abas:
+
+- **Catálogo**: filtro por categoria, busca (nome, id, categoria, pacote, tags,
+  notas), seleção múltipla, `Simulação (--dry-run)`, status individual e link
+  para o site oficial.
+- **Kits**: perfis `essenciais-clientes`, `perfil-br` e `perfil-servidor` com
+  instalação em lote.
+- **Atualizações**: consulta `winget upgrade`, atualização individual ou de
+  todos os pacotes via winget (com confirmação e log).
+- **Atividade e Log**: eventos da sessão e últimas 200 operações gravadas em
+  `%LOCALAPPDATA%\TechKit\logs\operations.jsonl`.
+
+Confirmações de download direto, abertura de site e atualizações usam diálogos
+modais; downloads só ocorrem após confirmação e verificação SHA-256/assinatura
+Authenticode. Itens que exigem administrador podem ser instalados reiniciando o
+app via UAC pelo botão **Executar como administrador**.
 
 ## CLI
 

@@ -32,6 +32,7 @@ python3 tools/migrate/validate_catalog.py --check-packages
 python3 tools/linkcheck.py
 
 dotnet test tests/TechKit.Core.Tests/TechKit.Core.Tests.csproj -c Release
+dotnet test tests/TechKit.Presentation.Tests/TechKit.Presentation.Tests.csproj -c Release
 ```
 
 O build do app WPF (`src/TechKit.App`) exige Windows e roda no CI em

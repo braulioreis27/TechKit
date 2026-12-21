@@ -35,10 +35,28 @@ o projeto adere a [SemVer 2.0.0](https://semver.org/lang/pt-BR/).
 - **CLI (`techkit`)**: `version`, `list`, `categories`, `search`, `kits`, `kit`,
   `show` (inclui descontinuados), `validate`, `doctor [--json]` e
   `install [--kit] [--manager] [--dry-run] [--yes] [--continue-on-error]`.
-- **Testes**: 67 testes xUnit cobrindo catálogo real e temporário, validador,
-  resolução de estratégia, comandos, download seguro, assinatura, logs,
-  instalação via gerenciadores, confirmação, fallback ao site, kits e cancelamento.
+- **Testes**: 82 testes xUnit no Core cobrindo catálogo real e temporário,
+  validador, resolução de estratégia, comandos, download seguro, assinatura,
+  logs, atualizações winget, instalação via gerenciadores, confirmação,
+  fallback ao site, kits e cancelamento.
 - ADR 0003 (pipeline de instalação e downloads seguros).
+- **Fase 3 — UI WPF MVVM**:
+  - `TechKit.Presentation` (net10.0, testável em Linux): `MainViewModel`
+    (catálogo filtrável, seleção, instalação item/kit, atualizações,
+    atividade/log, cancelamento cooperativo), ViewModels de item/kit/log e
+    serviços `IDialogService`, `IElevationService` e `IAppHost`.
+  - `TechKit.App` WPF: janela com abas Catálogo, Kits, Atualizações e
+    Atividade/Log; tema em `Resources/Theme.xaml`; composição por
+    `Microsoft.Extensions.DependencyInjection`; `WpfDialogService`,
+    `WindowsElevationService` (reinício via UAC) e `WpfAppHost`; catálogo
+    copiado para output/publish.
+  - Core: `IInstallationService`, `WingetUpdateService` (`upgrade --all` e
+    `upgrade --id` com parser de tabela independente de idioma/ANSI),
+    `OperationLogReader` (últimas linhas JSONL com leitura compartilhada).
+  - **Testes de Presentation**: 20 testes xUnit com fakes (total 102 testes),
+    cobrindo filtros, seleção, confirmação, dry-run, falhas, kits, cancelamento,
+    log, atualizações, elevação e abertura de site.
+- ADR 0004 (UI WPF MVVM com ViewModels testáveis).
 
 ### Changed
 
@@ -48,6 +66,10 @@ o projeto adere a [SemVer 2.0.0](https://semver.org/lang/pt-BR/).
   `.NET Desktop Runtime 10`, Eclipse Temurin JRE 25, UniGetUI, Trellix Stinger.
 - Fonte legada Python/Bat movida para `legacy/`, sem executáveis e sem a pasta
   de ativadores.
+- CI agora executa os testes do Core e de Presentation; o release empacota o
+  `TechKit.exe` junto com o diretório `catalog/`.
+- Projeto `TechKit.App` deixou de ser placeholder e passou a referenciar
+  `TechKit.Presentation`.
 
 ### Removed
 

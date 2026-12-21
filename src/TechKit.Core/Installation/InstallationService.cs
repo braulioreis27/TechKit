@@ -78,7 +78,7 @@ public sealed record KitInstallResult(string KitId, IReadOnlyList<InstallResult>
 /// Orquestra a instalação de itens e kits: resolve estratégia, executa winget/Chocolatey,
 /// baixa e verifica instaladores diretos e faz fallback para o site oficial, registrando logs.
 /// </summary>
-public sealed class InstallationService
+public sealed class InstallationService : IInstallationService
 {
     private const int MaxDetailLength = 500;
     private static readonly TimeSpan InstallerTimeout = TimeSpan.FromMinutes(30);

@@ -16,6 +16,18 @@
 
   <ItemGroup>
     <ProjectReference Include="..\TechKit.Core\TechKit.Core.csproj" />
+    <ProjectReference Include="..\TechKit.Presentation\TechKit.Presentation.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\catalog\**\*.yaml"
+             Link="catalog\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\catalog\**\*.json"
+             Link="catalog\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
