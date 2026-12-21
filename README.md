@@ -25,6 +25,7 @@ C# / .NET 10 LTS + WPF (MVVM).
 
 Relatórios e guias:
 
+- [AGENTS.md](AGENTS.md) e [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md) — guia de contexto para agentes de IA e mantenedores
 - [RELEASE.md](docs/RELEASE.md) — versionamento, tag, assinatura e publicação
 
 - [Menu_Principal.md](docs/Menu_Principal.md) — catálogo documentado

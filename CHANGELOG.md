@@ -96,6 +96,8 @@ o projeto adere a [SemVer 2.0.0](https://semver.org/lang/pt-BR/).
   `TechKit-cli-win-x64.zip`: os nomes anteriores diferiam apenas por
   maiúscula/minúscula e o GitHub os trata como iguais, causando `HTTP 404` no
   upload.
+- Adicionados `AGENTS.md` e `docs/PROJECT-CONTEXT.md` com visão geral,
+  arquitetura, comandos, regras e decisões para agentes de IA e mantenedores.
 
 ### Changed
 
