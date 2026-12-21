@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using System.Reflection;
 using System.Text.Json;
 using TechKit.Core;
 using TechKit.Core.Abstractions;
@@ -21,9 +22,23 @@ internal sealed class CliUsageException : Exception
 /// <summary>Ponto de entrada da CLI do TechKit (Fase 2).</summary>
 internal static partial class Program
 {
-    private const string CliVersion = "0.2.0-preview";
+    /// <summary>Versão da CLI, lida do assembly (definida em <c>Directory.Build.props</c>).</summary>
+    internal static string CliVersion { get; } = ResolveVersion();
 
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
+
+    private static string ResolveVersion()
+    {
+        var informational = typeof(Program).Assembly
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
+        if (!string.IsNullOrWhiteSpace(informational))
+        {
+            var plusIndex = informational.IndexOf('+', StringComparison.Ordinal);
+            return plusIndex >= 0 ? informational[..plusIndex] : informational;
+        }
+
+        return typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "0.0.0";
+    }
 
     [SuppressMessage(
         "Design",
@@ -96,55 +111,59 @@ internal static partial class Program
                 return 0;
 
             case "list":
-            {
-                var (catalog, _) = LoadCatalog(catalogDirectory);
-                return RunList(catalog, rest);
-            }
+                {
+                    var (catalog, _) = LoadCatalog(catalogDirectory);
+                    return RunList(catalog, rest);
+                }
 
             case "categories":
-            {
-                var (catalog, _) = LoadCatalog(catalogDirectory);
-                return RunCategories(catalog, rest);
-            }
+                {
+                    var (catalog, _) = LoadCatalog(catalogDirectory);
+                    return RunCategories(catalog, rest);
+                }
 
             case "search":
-            {
-                var (catalog, _) = LoadCatalog(catalogDirectory);
-                return RunSearch(catalog, rest);
-            }
+                {
+                    var (catalog, _) = LoadCatalog(catalogDirectory);
+                    return RunSearch(catalog, rest);
+                }
 
             case "kits":
-            {
-                var (catalog, _) = LoadCatalog(catalogDirectory);
-                return RunKits(catalog, rest);
-            }
+                {
+                    var (catalog, _) = LoadCatalog(catalogDirectory);
+                    return RunKits(catalog, rest);
+                }
 
             case "kit":
-            {
-                var (catalog, _) = LoadCatalog(catalogDirectory);
-                return RunKit(catalog, rest);
-            }
+                {
+                    var (catalog, _) = LoadCatalog(catalogDirectory);
+                    return RunKit(catalog, rest);
+                }
 
             case "show":
-            {
-                var (catalog, _) = LoadCatalog(catalogDirectory);
-                return RunShow(catalog, rest);
-            }
+                {
+                    var (catalog, _) = LoadCatalog(catalogDirectory);
+                    return RunShow(catalog, rest);
+                }
 
             case "validate":
-            {
-                var (catalog, _) = LoadCatalog(catalogDirectory);
-                return RunValidate(catalog, rest);
-            }
+                {
+                    var (catalog, _) = LoadCatalog(catalogDirectory);
+                    return RunValidate(catalog, rest);
+                }
 
             case "doctor":
-            {
-                var (catalog, directory) = LoadCatalog(catalogDirectory);
-                return await RunDoctorAsync(catalog, directory, rest).ConfigureAwait(false);
-            }
+                {
+                    var (catalog, directory) = LoadCatalog(catalogDirectory);
+                    return await RunDoctorAsync(catalog, directory, rest).ConfigureAwait(false);
+                }
 
             case "install":
                 return await RunInstallAsync(catalogDirectory, rest).ConfigureAwait(false);
+
+            case "upgrade":
+            case "update":
+                return await RunUpgradeAsync(rest).ConfigureAwait(false);
 
             default:
                 Console.Error.WriteLine($"Comando desconhecido: '{remaining[0]}'.");
@@ -529,6 +548,11 @@ internal static partial class Program
                          [--dry-run]        Apenas mostra o plano, sem executar nada
                          [--yes]            Confirma automaticamente download/abertura de site
                          [--continue-on-error]  Em kits/listas, segue após uma falha
+              upgrade [--json]              Lista atualizações disponíveis (winget)
+                         [--all]            Atualiza todos os pacotes (pede confirmação)
+                         [--id <pacote>]    Atualiza um pacote específico (ou informe o id)
+                         [--yes]            Confirma automaticamente (com --all ou --id)
+              update                        Alias de upgrade
               help                          Mostra esta ajuda
 
             Opções globais:
@@ -545,6 +569,9 @@ internal static partial class Program
               techkit install google-chrome 7-zip --yes
               techkit install --kit essenciais-clientes --dry-run
               techkit install whatsapp --manager site
+              techkit upgrade
+              techkit upgrade --all --yes
+              techkit upgrade --id Mozilla.Firefox
             """);
     }
 }

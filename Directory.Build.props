@@ -9,6 +9,7 @@
     <Deterministic>true</Deterministic>
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
     <NeutralLanguage>pt-BR</NeutralLanguage>
+    <Version>0.2.0</Version>
     <Product>TechKit</Product>
     <Authors>braulioreis27</Authors>
     <Copyright>Copyright (c) 2026 braulioreis27</Copyright>
