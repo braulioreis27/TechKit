@@ -127,5 +127,4 @@ jobs:
           gh release create "${{ github.ref_name }}" `
             TechKit-win-x64.zip techkit-win-x64.zip SHA256SUMS.txt `
             --title "TechKit ${{ github.ref_name }}" `
-            --notes "Release automática de ${{ github.ref_name }}. Consulte docs/ e CHANGELOG.md." `
             --generate-notes
