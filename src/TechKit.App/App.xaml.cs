@@ -61,7 +61,6 @@ public partial class App : Application
 
         var services = new ServiceCollection();
         services.AddSingleton(catalog);
-        services.AddSingleton(catalogDirectory);
 
         services.AddSingleton<ISystemEnvironment, SystemEnvironment>();
         services.AddSingleton<IProcessRunner, ProcessRunner>();
@@ -81,7 +80,7 @@ public partial class App : Application
 
         services.AddSingleton(sp => new MainViewModel(
             sp.GetRequiredService<CatalogData>(),
-            sp.GetRequiredService<string>(),
+            catalogDirectory,
             sp.GetRequiredService<IInstallationService>(),
             sp.GetRequiredService<IUpdateService>(),
             sp.GetRequiredService<ISystemEnvironment>(),

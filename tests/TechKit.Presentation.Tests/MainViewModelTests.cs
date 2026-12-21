@@ -27,6 +27,9 @@ public sealed class MainViewModelTests
         var kit = Assert.Single(viewModel.Kits);
         Assert.Equal("kit-basico", kit.Id);
         Assert.Equal(2, kit.Items.Count);
+        Assert.Equal(["inexistente"], kit.MissingItemIds);
+        Assert.True(kit.HasMissingItems);
+        Assert.Contains("inexistente", kit.MissingItemsDisplay, StringComparison.Ordinal);
         Assert.Contains("Alpha App", kit.ItemsDisplay, StringComparison.Ordinal);
         Assert.Contains("Beta Tool", kit.ItemsDisplay, StringComparison.Ordinal);
 
@@ -268,6 +271,87 @@ public sealed class MainViewModelTests
         Assert.Contains("1 não executado(s) de 3", viewModel.StatusMessage, StringComparison.Ordinal);
         Assert.Empty(dialogs.Errors);
         Assert.False(viewModel.IsBusy);
+    }
+
+    [Fact]
+    public async Task InstallKitReportsMissingItemFailureFromService()
+    {
+        var viewModel = TestCatalog.CreateViewModel(
+            out var installation,
+            out _,
+            out var dialogs,
+            out _);
+
+        installation.KitHandler = (kit, _, _) =>
+        {
+            var alpha = new CatalogItem { Id = "alpha", Name = "Alpha App", Homepage = "https://example.com/alpha" };
+            var beta = new CatalogItem { Id = "beta", Name = "Beta Tool", Homepage = "https://example.com/beta" };
+            var missing = new CatalogItem { Id = "inexistente", Name = "inexistente", Homepage = string.Empty };
+            IReadOnlyList<InstallResult> results =
+            [
+                new InstallResult(alpha, null, OperationOutcome.Succeeded, 0, "Instalado."),
+                new InstallResult(beta, null, OperationOutcome.Succeeded, 0, "Instalado."),
+                new InstallResult(missing, null, OperationOutcome.Failed, null, "Item do kit não encontrado no catálogo: 'inexistente'."),
+            ];
+            return Task.FromResult(new KitInstallResult(kit.Id, results));
+        };
+
+        var kit = Assert.Single(viewModel.Kits);
+        await viewModel.InstallKitCommand.ExecuteAsync(kit);
+
+        Assert.Contains("2 concluído(s)", viewModel.StatusMessage, StringComparison.Ordinal);
+        Assert.Contains("1 com falha(s)", viewModel.StatusMessage, StringComparison.Ordinal);
+        Assert.Contains("de 3", viewModel.StatusMessage, StringComparison.Ordinal);
+        var error = Assert.Single(dialogs.Errors);
+        Assert.Contains("inexistente", error.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task AdminItemsWarnBeforeInstallingWhenNotElevated()
+    {
+        var viewModel = TestCatalog.CreateViewModel(
+            out var installation,
+            out _,
+            out var dialogs,
+            out _);
+        var gama = viewModel.FilteredItems.Single(static item => item.Id == "gama");
+        Assert.True(gama.RequiresAdmin);
+        Assert.Equal("Admin", gama.AdminLabel);
+
+        dialogs.ConfirmActionHandler = static (_, _) => Task.FromResult(false);
+        gama.IsSelected = true;
+        await viewModel.InstallSelectedCommand.ExecuteAsync(null);
+
+        Assert.Empty(installation.LastItems);
+        var action = Assert.Single(dialogs.Actions);
+        Assert.Contains("Gama Site", action.Message, StringComparison.Ordinal);
+        Assert.Contains("administrador", action.Message, StringComparison.Ordinal);
+        Assert.Contains("exigem administrador", viewModel.StatusMessage, StringComparison.Ordinal);
+        Assert.Contains(viewModel.Activities, static entry => entry.Phase == "Cancelado");
+        Assert.False(viewModel.IsBusy);
+
+        dialogs.ConfirmActionHandler = static (_, _) => Task.FromResult(true);
+        await viewModel.InstallSelectedCommand.ExecuteAsync(null);
+        Assert.Single(installation.LastItems);
+        Assert.Equal("gama", installation.LastItems[0].Id);
+    }
+
+    [Fact]
+    public async Task AdminItemsDoNotWarnWhenElevated()
+    {
+        var viewModel = TestCatalog.CreateViewModel(
+            out var installation,
+            out _,
+            out var dialogs,
+            out _,
+            isAdministrator: true);
+        var gama = viewModel.FilteredItems.Single(static item => item.Id == "gama");
+        gama.IsSelected = true;
+
+        await viewModel.InstallSelectedCommand.ExecuteAsync(null);
+
+        Assert.Empty(dialogs.Actions);
+        Assert.Single(installation.LastItems);
     }
 
     [Fact]
@@ -525,6 +609,9 @@ public sealed class MainViewModelTests
         await viewModel.OpenHomepageCommand.ExecuteAsync(item);
 
         Assert.Equal(item.Homepage, Assert.Single(environment.OpenedUrls));
+        var confirmation = Assert.Single(dialogs.Confirmations);
+        Assert.Equal(PackageManagerKind.OfficialSite, confirmation.Kind);
+        Assert.Equal(item.Homepage, confirmation.Url);
         Assert.Contains("aberto no navegador", viewModel.StatusMessage, StringComparison.Ordinal);
         Assert.Empty(dialogs.Errors);
 
@@ -533,6 +620,101 @@ public sealed class MainViewModelTests
 
         var error = Assert.Single(dialogs.Errors);
         Assert.Equal("somente https", error.Message);
+    }
+
+    [Fact]
+    public async Task OpenHomepageDoesNotOpenWhenConfirmationDenied()
+    {
+        var viewModel = TestCatalog.CreateViewModel(out _, out _, out var dialogs, out var environment);
+        dialogs.ConfirmHandler = static (_, _) => Task.FromResult(false);
+        var item = viewModel.FilteredItems[0];
+
+        await viewModel.OpenHomepageCommand.ExecuteAsync(item);
+
+        Assert.Empty(environment.OpenedUrls);
+        Assert.Contains("cancelada", viewModel.StatusMessage, StringComparison.Ordinal);
+        Assert.Single(dialogs.Confirmations);
+        Assert.Empty(dialogs.Errors);
+    }
+
+    [Fact]
+    public async Task NullCommandParametersAreIgnored()
+    {
+        var viewModel = TestCatalog.CreateViewModel(
+            out var installation, out var updates, out var dialogs, out var environment);
+
+        await viewModel.InstallKitCommand.ExecuteAsync(null);
+        await viewModel.UpgradePackageCommand.ExecuteAsync(null);
+        await viewModel.OpenHomepageCommand.ExecuteAsync(null);
+
+        Assert.Empty(installation.LastItems);
+        Assert.Empty(updates.UpgradedPackages);
+        Assert.Empty(environment.OpenedUrls);
+        Assert.Empty(dialogs.Confirmations);
+        Assert.Empty(dialogs.Errors);
+    }
+
+    [Fact]
+    public async Task InitializeWithDirectoryPathDoesNotThrow()
+    {
+        using var temp = new TempDirectory();
+        var viewModel = TestCatalog.CreateViewModel(
+            out _, out _, out _, out _, logPath: temp.Path);
+
+        await viewModel.InitializeAsync();
+
+        Assert.Empty(viewModel.Logs);
+    }
+
+    [Fact]
+    public async Task DispatchMarshalsCollectionMutationsAndProgress()
+    {
+        var queued = new Queue<Action>();
+        var dispatchCalls = 0;
+        var viewModel = TestCatalog.CreateViewModel(
+            out var installation,
+            out _,
+            out _,
+            out _,
+            dispatch: action =>
+            {
+                dispatchCalls++;
+                queued.Enqueue(action);
+            });
+
+        // A carga inicial do catálogo passa pelo dispatcher.
+        Assert.Empty(viewModel.FilteredItems);
+        Assert.True(dispatchCalls > 0);
+        Drain(queued);
+        Assert.Equal(3, viewModel.FilteredItems.Count);
+
+        installation.ItemsHandler = (items, options, _) =>
+        {
+            options.Progress!.Report(new InstallProgress(items[0].Id, InstallPhase.Running, "Executando alpha..."));
+            IReadOnlyList<InstallResult> results =
+            [
+                new InstallResult(items[0], null, OperationOutcome.Succeeded, 0, "Instalado."),
+            ];
+            return Task.FromResult(results);
+        };
+
+        viewModel.FilteredItems[0].IsSelected = true;
+        await viewModel.InstallSelectedCommand.ExecuteAsync(null);
+
+        // Sem drenar o dispatcher, o progresso ainda não tocou a UI.
+        Assert.Equal("Pronto", viewModel.FilteredItems[0].Status);
+        Drain(queued);
+        Assert.Equal("Instalado", viewModel.FilteredItems[0].Status);
+        Assert.NotEmpty(viewModel.Activities);
+        Assert.Contains(viewModel.Activities, static entry => entry.Phase == "Execução");
+    }
+
+    private static void Drain(Queue<Action> queued)
+    {
+        while (queued.Count > 0)
+        {
+            queued.Dequeue()();
+        }
     }
 
     [Fact]
@@ -581,8 +763,12 @@ public sealed class MainViewModelTests
         Assert.Contains("choco: alpha", alpha.PackagesSummary, StringComparison.Ordinal);
         Assert.True(alpha.Matches("PRODUTIVIDADE"));
         Assert.True(alpha.Matches("editor de texto"));
+        Assert.False(alpha.RequiresAdmin);
+        Assert.Equal(string.Empty, alpha.AdminLabel);
 
         var gama = new CatalogItemViewModel(catalog.GetItem("gama"), "cat-net", "Internet");
         Assert.Equal("site oficial", gama.PackagesSummary);
+        Assert.True(gama.RequiresAdmin);
+        Assert.Equal("Admin", gama.AdminLabel);
     }
 }

@@ -298,7 +298,8 @@ internal static class TestCatalog
         string? logPath = null,
         FakeElevationService? elevation = null,
         FakeAppHost? appHost = null,
-        bool isAdministrator = false)
+        bool isAdministrator = false,
+        Action<Action>? dispatch = null)
     {
         installation = new FakeInstallationService();
         updates = new FakeUpdateService();
@@ -313,6 +314,8 @@ internal static class TestCatalog
             dialogs,
             logPath ?? Path.Combine(Path.GetTempPath(), "techkit-missing-" + Guid.NewGuid().ToString("N") + ".jsonl"),
             elevation,
-            appHost ?? new FakeAppHost());
+            appHost ?? new FakeAppHost(),
+            log: null,
+            dispatch: dispatch);
     }
 }

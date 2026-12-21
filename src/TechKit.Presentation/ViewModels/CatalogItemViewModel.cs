@@ -48,6 +48,11 @@ public sealed partial class CatalogItemViewModel : ObservableObject
 
     public string Homepage => Item.Homepage;
 
+    public bool RequiresAdmin => Item.RequiresAdmin;
+
+    /// <summary>Rótulo curto exibido na grade para itens que exigem administrador.</summary>
+    public string AdminLabel => RequiresAdmin ? "Admin" : string.Empty;
+
     public string Notes => Item.Notes ?? string.Empty;
 
     public string PackagesSummary

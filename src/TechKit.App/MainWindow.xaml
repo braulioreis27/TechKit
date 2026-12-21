@@ -35,6 +35,11 @@
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <CheckBox Content="Simulação (não executar)"
+                          IsChecked="{Binding IsDryRun}"
+                          Margin="0,0,12,0"
+                          VerticalAlignment="Center"
+                          ToolTip="Resolve o plano de instalação e mostra o resultado sem executar nada (vale para itens e kits)" />
                 <Border Background="{StaticResource SurfaceBrush}"
                         BorderBrush="{StaticResource BorderBrush}"
                         BorderThickness="1"
@@ -86,11 +91,6 @@
                                      ToolTip="Busca por nome, id, categoria, pacote, tags e notas" />
                         </StackPanel>
 
-                        <CheckBox Content="Simulação (não executar)"
-                                  IsChecked="{Binding IsDryRun}"
-                                  Margin="0,0,14,6"
-                                  ToolTip="Resolve o plano de instalação e mostra o resultado sem executar nada" />
-
                         <Button Content="Selecionar visíveis"
                                 Command="{Binding SelectAllVisibleCommand}"
                                 Margin="0,0,8,6" />
@@ -125,6 +125,10 @@
                             <DataGridTextColumn Header="Categoria"
                                                 Binding="{Binding CategoryName}"
                                                 Width="1*"
+                                                IsReadOnly="True" />
+                            <DataGridTextColumn Header="Admin"
+                                                Binding="{Binding AdminLabel}"
+                                                Width="64"
                                                 IsReadOnly="True" />
                             <DataGridTextColumn Header="Pacotes"
                                                 Binding="{Binding PackagesSummary}"
@@ -211,7 +215,13 @@
                                                    TextWrapping="Wrap"
                                                    FontSize="12"
                                                    Foreground="{StaticResource MutedBrush}"
-                                                   Margin="0,0,0,12" />
+                                                   Margin="0,0,0,8" />
+                                        <TextBlock Text="{Binding MissingItemsDisplay}"
+                                                   Visibility="{Binding HasMissingItems, Converter={StaticResource BoolToVisible}}"
+                                                   TextWrapping="Wrap"
+                                                   FontSize="12"
+                                                   Foreground="{StaticResource DangerBrush}"
+                                                   Margin="0,0,0,8" />
                                         <Button Content="Instalar kit"
                                                 HorizontalAlignment="Left"
                                                 Style="{StaticResource PrimaryButton}"

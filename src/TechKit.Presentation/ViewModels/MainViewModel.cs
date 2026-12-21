@@ -1,17 +1,14 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using TechKit.Core;
 using TechKit.Core.Abstractions;
 using TechKit.Core.Catalog;
 using TechKit.Core.Installation;
 using TechKit.Core.Kits;
 using TechKit.Core.Logging;
-using TechKit.Core.Packages;
 using TechKit.Core.Updates;
 using TechKit.Presentation.Services;
 
@@ -167,13 +164,17 @@ public sealed partial class MainViewModel : ObservableObject
     private string updatesSummary = "Clique em \"Verificar atualizações\" para consultar o winget.";
 
     /// <summary>Carrega o log persistente ao abrir a janela.</summary>
+    [SuppressMessage(
+        "Design",
+        "CA1031:Do not catch general exception types",
+        Justification = "Falha ao carregar o histórico não pode impedir a abertura da janela.")]
     public async Task InitializeAsync()
     {
         try
         {
             await LoadLogsAsync(CancellationToken.None);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        catch (Exception ex)
         {
             StatusMessage = $"Não foi possível carregar o histórico de operações: {ex.Message}";
         }
@@ -183,245 +184,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     partial void OnSelectedCategoryChanged(CategoryFilterViewModel? value) => ApplyFilter();
 
-    [RelayCommand(CanExecute = nameof(CanInstallSelected))]
-    private Task InstallSelectedAsync()
-    {
-        var selected = _allItems
-            .Where(static item => item.IsSelected)
-            .Select(static item => item.Item)
-            .ToList();
-        if (selected.Count == 0)
-        {
-            return Task.CompletedTask;
-        }
-
-        return RunOperationAsync(async token =>
-        {
-            var options = CreateInstallOptions();
-            var results = await _installationService.InstallItemsAsync(selected, options, token);
-            await ApplyInstallResultsAsync(results, selected.Count, $"Instalação de {selected.Count} item(ns)", token);
-        });
-    }
-
-    [RelayCommand(CanExecute = nameof(CanInstallKit))]
-    private Task InstallKitAsync(KitViewModel? kit)
-    {
-        if (kit is null)
-        {
-            return Task.CompletedTask;
-        }
-
-        return RunOperationAsync(async token =>
-        {
-            var options = CreateInstallOptions();
-            var result = await _installationService.InstallKitAsync(kit.Definition, options, token);
-            await ApplyInstallResultsAsync(result.Results, kit.Definition.Items.Count, $"Kit {kit.Name}", token);
-        });
-    }
-
-    [RelayCommand]
-    private void SelectAllVisible()
-    {
-        foreach (var item in FilteredItems)
-        {
-            item.IsSelected = true;
-        }
-
-        UpdateSelectedCount();
-    }
-
-    [RelayCommand(CanExecute = nameof(CanClearSelection))]
-    private void ClearSelection()
-    {
-        foreach (var item in _allItems)
-        {
-            item.IsSelected = false;
-        }
-
-        UpdateSelectedCount();
-    }
-
-    private bool CanClearSelection() => !IsBusy && SelectedCount > 0;
-
-    [RelayCommand]
-    private async Task OpenHomepageAsync(CatalogItemViewModel? item)
-    {
-        if (item is null)
-        {
-            return;
-        }
-
-        try
-        {
-            _environment.OpenUrl(item.Homepage);
-            StatusMessage = $"Site oficial de {item.Name} aberto no navegador.";
-            AddActivity(item.Id, "Site oficial", item.Homepage);
-        }
-        catch (InvalidOperationException ex)
-        {
-            await _dialogs.ShowErrorAsync("Site oficial", ex.Message);
-        }
-    }
-
-    [RelayCommand(CanExecute = nameof(CanCancel))]
-    private void Cancel()
-    {
-        if (_operationCts is null)
-        {
-            return;
-        }
-
-        StatusMessage = "Cancelando operação...";
-        _operationCts.Cancel();
-    }
-
-    private bool CanCancel() => IsBusy;
-
-    [RelayCommand(CanExecute = nameof(CanRun))]
-    private Task CheckUpdatesAsync() => RunOperationAsync(LoadUpdatesAsync);
-
-    [RelayCommand(CanExecute = nameof(CanRun))]
-    private Task UpgradeAllAsync() => RunOperationAsync(async token =>
-    {
-        var confirmed = await _dialogs.ConfirmActionAsync(
-            "Atualizar todos os pacotes",
-            "Executar 'winget upgrade --all' agora? Isso atualiza todos os pacotes reconhecidos pelo winget.");
-        if (!confirmed)
-        {
-            AddActivity("winget", "Cancelado", "Atualização em massa não confirmada.");
-            return;
-        }
-
-        var stopwatch = Stopwatch.StartNew();
-        var result = await _updateService.UpgradeAllAsync(token);
-        stopwatch.Stop();
-
-        if (result.Succeeded)
-        {
-            RunOnUi(() =>
-            {
-                Updates.Clear();
-                UpdatesSummary = "Atualizações aplicadas. Verifique novamente para confirmar.";
-            });
-            StatusMessage = "Pacotes atualizados via winget.";
-            AddActivity("winget", "Atualizado", "winget upgrade --all concluído.");
-            RecordLog(
-                "upgrade-all", "winget", OperationOutcome.Succeeded, result.ExitCode, stopwatch.Elapsed,
-                "winget upgrade --all concluído.");
-            await LoadLogsAsync(token);
-            return;
-        }
-
-        var detail = string.IsNullOrWhiteSpace(result.ErrorMessage)
-            ? string.Create(CultureInfo.InvariantCulture, $"Falha no winget (código {result.ExitCode}).")
-            : result.ErrorMessage;
-        await ReportFailureAsync("winget", "upgrade-all", result.ExitCode, stopwatch.Elapsed, detail, token);
-    });
-
-    [RelayCommand(CanExecute = nameof(CanUpgradePackage))]
-    private Task UpgradePackageAsync(SoftwareUpdate? update)
-    {
-        if (update is null)
-        {
-            return Task.CompletedTask;
-        }
-
-        return RunOperationAsync(async token =>
-        {
-            var confirmed = await _dialogs.ConfirmActionAsync(
-                "Atualizar pacote",
-                $"Atualizar '{update.Name}' ({update.PackageId}) de {update.CurrentVersion} para {update.AvailableVersion}?");
-            if (!confirmed)
-            {
-                return;
-            }
-
-            var stopwatch = Stopwatch.StartNew();
-            var result = await _updateService.UpgradePackageAsync(update.PackageId, token);
-            stopwatch.Stop();
-
-            if (result.Succeeded)
-            {
-                RunOnUi(() =>
-                {
-                    Updates.Remove(update);
-                    UpdateUpdatesSummary();
-                });
-                var detail = $"{update.Name} atualizado para {update.AvailableVersion}.";
-                StatusMessage = detail;
-                AddActivity(update.PackageId, "Atualizado", detail);
-                RecordLog(
-                    "upgrade-package", update.PackageId, OperationOutcome.Succeeded, result.ExitCode,
-                    stopwatch.Elapsed, detail);
-                await LoadLogsAsync(token);
-                return;
-            }
-
-            var error = string.IsNullOrWhiteSpace(result.ErrorMessage)
-                ? string.Create(CultureInfo.InvariantCulture, $"Falha no winget (código {result.ExitCode}).")
-                : result.ErrorMessage;
-            await ReportFailureAsync(
-                update.PackageId, "upgrade-package", result.ExitCode, stopwatch.Elapsed, error, token);
-        });
-    }
-
-    private bool CanUpgradePackage(SoftwareUpdate? update) => !IsBusy && update is not null;
-
-    [RelayCommand(CanExecute = nameof(CanRun))]
-    private Task RefreshLogsAsync() => RunOperationAsync(async token =>
-    {
-        await LoadLogsAsync(token);
-        StatusMessage = Logs.Count == 0
-            ? "Nenhum registro de operação encontrado."
-            : string.Create(
-                CultureInfo.InvariantCulture,
-                $"{Logs.Count} registro(s) de operação carregado(s).");
-    });
-
-    private async Task LoadLogsAsync(CancellationToken token)
-    {
-        var entries = await OperationLogReader
-            .ReadRecentAsync(_operationLogPath, MaxLogEntries, token);
-        var rows = entries.Reverse().Select(LogEntryViewModel.FromEntry).ToList();
-
-        RunOnUi(() =>
-        {
-            Logs.Clear();
-            foreach (var row in rows)
-            {
-                Logs.Add(row);
-            }
-        });
-    }
-
     private bool CanRun() => !IsBusy;
-
-    [RelayCommand(CanExecute = nameof(CanRestartElevated))]
-    private Task RestartElevatedAsync() => RunOperationAsync(async _ =>
-    {
-        if (_elevationService is null)
-        {
-            return;
-        }
-
-        var restarted = await _elevationService.RestartElevatedAsync();
-        if (restarted)
-        {
-            _appHost?.Shutdown();
-        }
-        else
-        {
-            StatusMessage = "Não foi possível reiniciar como administrador (UAC cancelado ou não suportado).";
-            AddActivity("sistema", "Elevação", "Reinício como administrador não autorizado.");
-        }
-    });
-
-    private bool CanRestartElevated() =>
-        !IsBusy && !IsElevated && _environment.IsWindows && _elevationService is not null;
-
-    private bool CanInstallSelected() => !IsBusy && SelectedCount > 0;
-
-    private bool CanInstallKit(KitViewModel? kit) => !IsBusy && kit is not null;
 
     private void BuildCatalog()
     {
@@ -444,15 +207,20 @@ public sealed partial class MainViewModel : ObservableObject
         foreach (var kit in _catalog.Kits)
         {
             var items = new List<CatalogItem>(kit.Items.Count);
+            var missing = new List<string>();
             foreach (var itemId in kit.Items)
             {
                 if (_catalog.TryGetItem(itemId, out var item))
                 {
                     items.Add(item);
                 }
+                else
+                {
+                    missing.Add(itemId);
+                }
             }
 
-            Kits.Add(new KitViewModel(kit, items));
+            Kits.Add(new KitViewModel(kit, items, missing));
         }
     }
 
@@ -553,187 +321,6 @@ public sealed partial class MainViewModel : ObservableObject
         }
     }
 
-    private InstallOptions CreateInstallOptions() => new()
-    {
-        DryRun = IsDryRun,
-        ConfirmAsync = (confirmation, token) => _dialogs.ConfirmAsync(confirmation, token),
-        Progress = _progress,
-    };
-
-    private void HandleProgress(InstallProgress progress)
-    {
-        ProgressText = progress.Message;
-        if (_itemsById.TryGetValue(progress.ItemId, out var item))
-        {
-            item.Status = PhaseStatus(progress.Phase);
-            item.StatusDetail = progress.Message;
-        }
-
-        if (progress.Phase is InstallPhase.AwaitingConfirmation
-            or InstallPhase.Downloading
-            or InstallPhase.Verifying
-            or InstallPhase.Running
-            or InstallPhase.OpeningSite)
-        {
-            AddActivity(progress.ItemId, PhaseLabel(progress.Phase), progress.Message);
-        }
-    }
-
-    private async Task ApplyInstallResultsAsync(
-        IReadOnlyList<InstallResult> results,
-        int total,
-        string context,
-        CancellationToken cancellationToken)
-    {
-        var succeeded = 0;
-        var failed = 0;
-        var skipped = 0;
-        var cancelled = 0;
-        var failures = new List<string>();
-
-        foreach (var result in results)
-        {
-            var (status, outcome) = result.Outcome switch
-            {
-                OperationOutcome.Succeeded => ("Instalado", OperationOutcome.Succeeded),
-                OperationOutcome.Failed => ("Falha", OperationOutcome.Failed),
-                OperationOutcome.Skipped => ("Simulado", OperationOutcome.Skipped),
-                OperationOutcome.Cancelled => ("Cancelado", OperationOutcome.Cancelled),
-                _ => (result.Outcome.ToString(), result.Outcome),
-            };
-
-            RunOnUi(() =>
-            {
-                if (_itemsById.TryGetValue(result.Item.Id, out var item))
-                {
-                    item.Status = status;
-                    item.StatusDetail = result.Detail;
-                }
-            });
-            AddActivity(result.Item.Id, status, result.Detail);
-
-            switch (outcome)
-            {
-                case OperationOutcome.Succeeded:
-                    succeeded++;
-                    break;
-                case OperationOutcome.Failed:
-                    failed++;
-                    failures.Add($"{result.Item.Name}: {result.Detail}");
-                    break;
-                case OperationOutcome.Skipped:
-                    skipped++;
-                    break;
-                case OperationOutcome.Cancelled:
-                    cancelled++;
-                    break;
-            }
-        }
-
-        var notExecuted = Math.Max(0, total - results.Count);
-        var summary = string.Create(
-            CultureInfo.InvariantCulture,
-            $"{context}: {succeeded} concluído(s), {failed} com falha(s), {skipped} simulado(s), " +
-            $"{cancelled} cancelado(s), {notExecuted} não executado(s) de {total}.");
-        StatusMessage = summary;
-        AddActivity("resumo", "Resumo", summary);
-        await LoadLogsAsync(cancellationToken);
-
-        if (failed > 0)
-        {
-            await _dialogs.ShowErrorAsync("Falha na instalação", string.Join('\n', failures));
-        }
-    }
-
-    private async Task LoadUpdatesAsync(CancellationToken token)
-    {
-        var stopwatch = Stopwatch.StartNew();
-        try
-        {
-            var updates = await _updateService.CheckUpdatesAsync(token);
-            stopwatch.Stop();
-
-            RunOnUi(() =>
-            {
-                Updates.Clear();
-                foreach (var update in updates)
-                {
-                    Updates.Add(update);
-                }
-
-                UpdatesSummary = updates.Count == 0
-                    ? "Nenhuma atualização disponível."
-                    : string.Create(
-                        CultureInfo.InvariantCulture,
-                        $"{updates.Count} atualização(ões) disponível(is).");
-            });
-            StatusMessage = UpdatesSummary;
-            AddActivity("winget", "Atualizações", $"Verificação concluída: {updates.Count} atualização(ões).");
-            RecordLog(
-                "updates-check", "winget", OperationOutcome.Succeeded, 0, stopwatch.Elapsed,
-                $"Verificação concluída: {updates.Count} atualização(ões).");
-            await LoadLogsAsync(token);
-        }
-        catch (InvalidOperationException ex)
-        {
-            stopwatch.Stop();
-            RunOnUi(() =>
-            {
-                Updates.Clear();
-                UpdatesSummary = ex.Message;
-            });
-            StatusMessage = ex.Message;
-            AddActivity("winget", "Atualizações", ex.Message);
-            RecordLog(
-                "updates-check", "winget", OperationOutcome.Skipped, null, stopwatch.Elapsed, ex.Message);
-            await LoadLogsAsync(token);
-            await _dialogs.ShowInfoAsync("Atualizações", ex.Message);
-        }
-    }
-
-    private async Task ReportFailureAsync(
-        string target,
-        string operation,
-        int? exitCode,
-        TimeSpan duration,
-        string detail,
-        CancellationToken cancellationToken)
-    {
-        StatusMessage = $"Falha: {detail}";
-        AddActivity(target, "Falha", detail);
-        RecordLog(operation, target, OperationOutcome.Failed, exitCode, duration, detail);
-        await LoadLogsAsync(cancellationToken);
-        await _dialogs.ShowErrorAsync("Atualizações", detail);
-    }
-
-    private void RecordLog(
-        string operation,
-        string target,
-        OperationOutcome outcome,
-        int? exitCode,
-        TimeSpan duration,
-        string detail)
-    {
-        _log?.Record(
-            new OperationLogEntry(
-                DateTimeOffset.UtcNow,
-                operation,
-                target,
-                outcome,
-                exitCode,
-                duration,
-                detail));
-    }
-
-    private void UpdateUpdatesSummary()
-    {
-        UpdatesSummary = Updates.Count == 0
-            ? "Nenhuma atualização disponível."
-            : string.Create(
-                CultureInfo.InvariantCulture,
-                $"{Updates.Count} atualização(ões) disponível(is).");
-    }
-
     private void AddActivity(string target, string phase, string message)
     {
         var entry = new ActivityEntry(
@@ -752,29 +339,4 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     private void RunOnUi(Action action) => _dispatch(action);
-
-    private static string PhaseStatus(InstallPhase phase) =>
-        phase switch
-        {
-            InstallPhase.Resolving => "Resolvendo",
-            InstallPhase.AwaitingConfirmation => "Confirmando",
-            InstallPhase.Downloading => "Baixando",
-            InstallPhase.Verifying => "Verificando",
-            InstallPhase.Running => "Executando",
-            InstallPhase.OpeningSite => "Abrindo site",
-            InstallPhase.Completed => "Concluído",
-            InstallPhase.Failed => "Falha",
-            _ => phase.ToString(),
-        };
-
-    private static string PhaseLabel(InstallPhase phase) =>
-        phase switch
-        {
-            InstallPhase.AwaitingConfirmation => "Confirmação",
-            InstallPhase.Downloading => "Download",
-            InstallPhase.Verifying => "Verificação",
-            InstallPhase.Running => "Execução",
-            InstallPhase.OpeningSite => "Site oficial",
-            _ => phase.ToString(),
-        };
 }
