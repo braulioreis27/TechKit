@@ -111,9 +111,9 @@ jobs:
       - name: Empacotar (app + catálogo, CLI) e gerar SHA-256
         shell: pwsh
         run: |
-          Compress-Archive -Path publish\* -DestinationPath TechKit-win-x64.zip -Force
-          Compress-Archive -Path publish-cli\* -DestinationPath techkit-win-x64.zip -Force
-          $lines = foreach ($file in @("TechKit-win-x64.zip", "techkit-win-x64.zip")) {
+          Compress-Archive -Path publish\* -DestinationPath TechKit-app-win-x64.zip -Force
+          Compress-Archive -Path publish-cli\* -DestinationPath TechKit-cli-win-x64.zip -Force
+          $lines = foreach ($file in @("TechKit-app-win-x64.zip", "TechKit-cli-win-x64.zip")) {
             $hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
             "$hash  $file"
           }
@@ -125,6 +125,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create "${{ github.ref_name }}" `
-            TechKit-win-x64.zip techkit-win-x64.zip SHA256SUMS.txt `
+            TechKit-app-win-x64.zip TechKit-cli-win-x64.zip SHA256SUMS.txt `
             --title "TechKit ${{ github.ref_name }}" `
             --generate-notes

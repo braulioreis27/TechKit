@@ -42,7 +42,7 @@ publicar se houver divergência.
 3. publica `techkit.exe` (CLI, single-file, self-contained, win-x64);
 4. assina os dois executáveis com Authenticode **se** os secrets estiverem
    configurados;
-5. gera `TechKit-win-x64.zip`, `techkit-win-x64.zip` e `SHA256SUMS.txt`;
+5. gera `TechKit-app-win-x64.zip`, `TechKit-cli-win-x64.zip` e `SHA256SUMS.txt`;
 6. cria a GitHub Release com os três arquivos.
 
 ## Assinatura Authenticode (opcional)
@@ -65,8 +65,8 @@ Para validar no Windows após baixar o release:
 ```powershell
 Get-AuthenticodeSignature .\TechKit.exe
 Get-AuthenticodeSignature .\techkit.exe
-Get-FileHash .\TechKit-win-x64.zip -Algorithm SHA256
-Get-FileHash .\techkit-win-x64.zip -Algorithm SHA256
+Get-FileHash .\TechKit-app-win-x64.zip -Algorithm SHA256
+Get-FileHash .\TechKit-cli-win-x64.zip -Algorithm SHA256
 ```
 
 Compare os hashes com `SHA256SUMS.txt` e a assinatura com o certificado

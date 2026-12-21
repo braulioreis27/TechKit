@@ -92,6 +92,10 @@ o projeto adere a [SemVer 2.0.0](https://semver.org/lang/pt-BR/).
 - Simulação (dry-run) movida para o cabeçalho, valendo também para a aba Kits.
 - `MainViewModel` dividido em arquivos parciais por responsabilidade e o
   diretório do catálogo deixou de ser registrado como `string` no DI.
+- Assets do release renomeados para `TechKit-app-win-x64.zip` e
+  `TechKit-cli-win-x64.zip`: os nomes anteriores diferiam apenas por
+  maiúscula/minúscula e o GitHub os trata como iguais, causando `HTTP 404` no
+  upload.
 
 ### Changed
 
